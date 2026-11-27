@@ -23,6 +23,7 @@ export interface Project {
   sections?: { heading: string; paragraphs: string[] }[];
   video?: { src: string; poster: string; caption: string };
   services?: { label: string; href: string }[];
+  locationMap?: { embedUrl: string; linkUrl: string; title: string };
 }
 
 const photos = "/ImagenesWebClav/Fotos%20Que%20si/";

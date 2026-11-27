@@ -71,6 +71,16 @@ export function getStaticPaths() {
     </Container>
   </section>
 
+  {project.locationMap && (
+    <section class="pb-16 lg:pb-20" aria-label="Ubicación del proyecto">
+      <Container>
+        <h2 class="text-3xl font-black text-(--color-foreground)">Ubicación</h2>
+        <iframe src={project.locationMap.embedUrl} title={project.locationMap.title} loading="lazy" referrerpolicy="no-referrer" class="mt-6 aspect-video w-full rounded-2xl border-0"></iframe>
+        <p class="mt-4"><a href={project.locationMap.linkUrl} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Ver ubicación en el mapa</a></p>
+      </Container>
+    </section>
+  )}
+
   {project.sections && (
     <section class="pb-16 lg:pb-20" aria-label="Descripción del proyecto">
       <Container>
