@@ -15,7 +15,19 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+
+# Local credentials and deployment settings
+/.aws/
+/.vercel/
+/recovery-codes.txt
+*.pem
+*.key
+
+# Local agent configuration
+/.agents/
+/.codex/
 
 # macOS-specific files
 .DS_Store
@@ -24,6 +36,7 @@ pnpm-debug.log*
 .idea/
 
 # Local originals for the new projects; publish only the selected web assets.
+/public/FotosNuevasAVer/
 /asset-archive/public/ImagenesWebClav/Bistrea/
 /asset-archive/public/ImagenesWebClav/MiaPasteleria/
 /asset-archive/public/ImagenesWebClav/eitb/
