@@ -1,4 +1,5 @@
 import { paths } from "@/data/navigation";
+import { recentProjects } from "./recentProjects";
 
 export interface ProjectImage {
   src: string;
@@ -440,7 +441,7 @@ export const otherProjects: Project[] = [
   },
 ];
 
-export const allProjects = [...featuredProjects, ...otherProjects];
+export const allProjects = [...recentProjects, ...featuredProjects, ...otherProjects];
 
 export function projectHref(project: Project) {
   return project.slug ? `${paths.projects}${project.slug}/` : undefined;
