@@ -64,6 +64,11 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
   let submitting = false;
   const searchParams = new URLSearchParams(window.location.search);
   const quoteParams = new URLSearchParams(window.location.hash.slice(1));
+  const isPersonalized = searchParams.get("area") === "personalizados";
+  if (isPersonalized && form) {
+    const topic = form.querySelector<HTMLInputElement>("#contact-topic");
+    if (topic && !topic.value) topic.value = "Consulta sobre ClavD Personaliza";
+  }
   if (searchParams.get("presupuesto") === "1" && form) {
     const topic = form.querySelector<HTMLInputElement>("#contact-topic");
     const message = form.querySelector<HTMLTextAreaElement>("#contact-message");
@@ -99,6 +104,7 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
 
     try {
       const formData = new FormData(form);
+      if (isPersonalized) formData.set("Área comercial", "ClavD Personaliza");
       const topic = String(formData.get("Asunto") ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
       formData.set("subject", `Nueva consulta GrupoClavD: ${topic}`);
       for (const optionalField of ["Empresa", "Teléfono"]) {
@@ -122,7 +128,7 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
             event: "generate_lead",
             params: {
               event_id: crypto.randomUUID(),
-              lead_source: searchParams.get("presupuesto") === "1" ? "quote" : "contact",
+              lead_source: isPersonalized ? "personalizados" : searchParams.get("presupuesto") === "1" ? "quote" : "contact",
             },
           },
         }));
