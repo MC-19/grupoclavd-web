@@ -34,7 +34,7 @@ const pathname = Astro.url.pathname;
         {halloweenEnabled && <Decoration kind="pumpkin" class="logo-pumpkin" />}
       </a>
 
-      <nav class="hidden min-[900px]:block" aria-label="Navegación principal">
+      <nav class="hidden min-[1152px]:block" aria-label="Navegación principal">
         <ul class="flex items-center gap-1">
           {
             mainNavigation.map((item) => {
@@ -109,7 +109,7 @@ const pathname = Astro.url.pathname;
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="flex flex-col gap-1.5 rounded-md p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-500) min-[900px]:hidden"
+        class="flex flex-col gap-1.5 rounded-md p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-accent-500) min-[1152px]:hidden"
       >
         <span
           id="line-1"
@@ -132,7 +132,7 @@ const pathname = Astro.url.pathname;
         aria-label="Navegación móvil"
         aria-hidden="true"
         inert
-        class="pointer-events-none absolute left-0 top-full w-full -translate-y-2 bg-white opacity-0 shadow-md transition-all duration-300 min-[900px]:hidden"
+        class="pointer-events-none absolute left-0 top-full w-full -translate-y-2 bg-white opacity-0 shadow-md transition-all duration-300 min-[1152px]:hidden"
       >
         <ul class="flex flex-col p-4">
           {
@@ -275,7 +275,7 @@ const pathname = Astro.url.pathname;
     }
   });
 
-  const desktopMedia = window.matchMedia("(min-width: 900px)");
+  const desktopMedia = window.matchMedia("(min-width: 1152px)");
   desktopMedia.addEventListener("change", (event) => {
     if (event.matches) setMenuOpen(false);
   });

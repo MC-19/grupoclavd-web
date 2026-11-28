@@ -1,0 +1,226 @@
+---
+import ContactForm from "../components/forms/ContactForm.astro";
+import { personalizedBrand as brand } from "../data/personalizedBrand";
+import { personalizedCategories } from "../data/personalizedCategories";
+import { breadcrumbSchema } from "../lib/seo";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import { paths } from "../data/navigation";
+
+const steps = [
+  { title: "Cuéntanos tu idea", text: "Indica el artículo, la cantidad aproximada, el diseño o nombre y la fecha en que lo necesitas." },
+  { title: "Revisamos las opciones", text: "Comprobamos materiales, técnica, cantidades y disponibilidad antes de darte un presupuesto." },
+  { title: "Confirmamos el diseño", text: "Te indicamos el acabado y las condiciones del encargo para que puedas aprobarlo antes de producir." },
+  { title: "Preparamos el pedido", text: "Tras la confirmación, coordinamos la producción y acordamos la entrega." },
+];
+
+const faq = [
+  { question: "¿Puedo pedir pocas unidades?", answer: "Depende del producto y de la técnica de personalización. Indícanos la cantidad que necesitas y te confirmaremos las opciones." },
+  { question: "¿Tengo que llevar el diseño?", answer: "Puedes enviarnos tu logotipo, nombre o una referencia. Te diremos si el archivo sirve para producir y si necesita preparación de diseño." },
+  { question: "¿Cuánto cuesta y cuánto tarda?", answer: "Se calcula según el artículo, la cantidad, el acabado y la entrega. Confirmamos el precio y el plazo antes de aceptar cada encargo." },
+];
+
+const { colors, visuals } = brand;
+const { src: logoSrc, width: logoWidth, height: logoHeight } = visuals.logo;
+
+const breadcrumbs = [
+  { name: "GrupoClavD", href: paths.home },
+  { name: "Productos personalizados", href: paths.personalized },
+];
+---
+
+<BaseLayout
+  title={`Productos personalizados en Elche y Alicante | ${brand.name}`}
+  description={`${brand.name}, by GrupoClavD. Personaliza bolsas, ropa, adhesivos y regalos en Elche y Alicante. Cuéntanos tu idea y solicita presupuesto.`}
+  schemas={[breadcrumbSchema(breadcrumbs, Astro.site!)]}
+>
+  <div class="personalized" style={`--paper:${colors.cream};--accent:${colors.green};--mcrea-blue:${colors.blue}`}>
+    <section class="intro">
+      <Container>
+        <div class="hero">
+          <div class="hero-copy">
+            <a class="brand-lockup" href={brand.href}>
+              <img src={logoSrc} width={logoWidth} height={logoHeight} alt={`${brand.name} ${brand.endorsement.label}`} fetchpriority="high" />
+            </a>
+            <h1>{brand.tagline}</h1>
+            <p class="descriptor">{brand.descriptor}</p>
+            <p class="hero-detail">Para regalos, equipos y marcas. Cuéntanos qué tienes en mente y valoramos cómo hacerlo desde Elche.</p>
+            <div class="hero-actions">
+              <a class="action" href="#solicitud">Solicitar presupuesto <span aria-hidden="true">↘</span></a>
+              <a class="secondary-action" href="#catalogo">Explorar categorías</a>
+            </div>
+            <a class="parent-link" href={brand.endorsement.href}>Ir a {brand.endorsement.name}</a>
+          </div>
+          {visuals.hero ? <img class="hero-art" {...visuals.hero} /> : (
+            <div class="hero-art composition" aria-hidden="true">
+              <span class="art-solid"></span><span class="art-outline"></span><span class="art-dot"></span>
+            </div>
+          )}
+        </div>
+      </Container>
+    </section>
+
+    <Container>
+      <nav class="section-nav" aria-label="En esta sección">
+        <a href="#catalogo">Categorías</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+    </Container>
+
+    <section id="catalogo" class="section">
+      <Container>
+        <h2>¿Qué quieres personalizar?</h2>
+        <p class="section-copy">Explora las ideas de partida. Para cada consulta confirmamos qué artículos, materiales y acabados podemos ofrecer.</p>
+        <ul class="category-grid">
+          {personalizedCategories.map((category) => (
+            <li id={category.slug} class="category">
+              <div class:list={["category-art", category.motif]} aria-hidden="true"><span></span></div>
+              <div class="category-copy">
+                <h3>{category.title}</h3>
+                <p>{category.description}</p>
+                <p class="audience">{category.examples}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    <section id="proceso" class="section process">
+      <Container>
+        <h2>Cómo funciona</h2>
+        <ol class="steps" role="list">
+          {steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+
+    <section id="preguntas" class="section">
+      <Container>
+        <div class="split">
+          <h2>Preguntas frecuentes</h2>
+          <div>
+            {faq.map((item) => (
+              <details>
+                <summary>{item.question}<span aria-hidden="true"></span></summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section id="solicitud" class="section request">
+      <Container>
+        <div class="split">
+          <div>
+            <h2>Solicita un presupuesto</h2>
+            <p class="section-copy">Atendemos consultas de particulares, pequeños negocios, academias, clubes y asociaciones de Elche y Alicante.</p>
+          </div>
+          <div class="form-panel"><ContactForm area="personalizados" productChoices={personalizedCategories} /></div>
+        </div>
+      </Container>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .personalized {
+    --ink: #202923;
+    --soft-ink: #48554c;
+    --line: #cbd5ca;
+    --tint: #e4ece0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+
+  .intro { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
+  .hero, .split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .hero { align-items: center; }
+  .brand-lockup { display: block; width: min(100%, 21rem); margin-bottom: clamp(0.9rem, 2vw, 1.5rem); }
+  .brand-lockup img { display: block; width: 100%; height: auto; }
+  .secondary-action, .section-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 0.23em; }
+  .section-nav a:hover, .secondary-action, .parent-link { text-decoration: underline; }
+  .parent-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.4rem; color: var(--soft-ink); font-size: 0.875rem; text-underline-offset: 0.2em; }
+
+  h1, h2, h3 { color: var(--accent); font-weight: 800; line-height: 1.08; }
+  h1, h2 { letter-spacing: -0.05em; }
+  h1 { font-size: clamp(2.85rem, 7vw, 6.1rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  h3 { font-size: 1.2rem; }
+  .descriptor { margin-top: 1rem; max-width: 26ch; font-size: clamp(1.15rem, 2.4vw, 1.65rem); font-weight: 700; line-height: 1.25; }
+  .hero-detail, .section-copy { margin-top: 0.8rem; max-width: 54ch; color: var(--soft-ink); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 1.35rem; }
+  .action { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 48px; padding: 0.65rem 1rem; border-radius: 0.35rem; background: var(--accent); color: var(--paper); font-weight: 750; }
+  .action:hover { background: var(--ink); }
+  .secondary-action { font-weight: 650; }
+
+  .hero-art { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.65rem; }
+  .composition { position: relative; overflow: hidden; background: var(--tint); }
+  .composition span { position: absolute; display: block; }
+  .art-solid { inset: 14% 23% 14% 14%; border-radius: 40% 8% 40% 8%; background: var(--accent); transform: rotate(-12deg); }
+  .art-outline { inset: 26% 12% 17% 31%; border: 3px solid var(--paper); border-radius: 8% 40% 8% 40%; transform: rotate(14deg); }
+  .art-dot { top: 16%; right: 14%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: var(--mcrea-blue); }
+
+  .section-nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: 0.45rem; border-block: 1px solid var(--line); font-weight: 650; }
+  .section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+  .section, .category { scroll-margin-top: 7rem; }
+  .category-grid, .steps { display: grid; gap: 1rem; margin-top: 1.8rem; }
+  .category { overflow: hidden; border: 1px solid var(--line); border-radius: 0.6rem; background: #fffdf8; }
+  .category-art { aspect-ratio: 5 / 2; min-height: 5.5rem; display: grid; place-items: center; overflow: hidden; background: var(--tint); }
+  .category-art span { display: block; width: 3.55rem; aspect-ratio: 1; background: var(--accent); }
+  .fold span { border-radius: 50% 8% 30% 8%; transform: rotate(-18deg); }
+  .weave span { border-radius: 5%; background: repeating-linear-gradient(135deg, var(--accent) 0 8px, transparent 8px 13px); transform: rotate(13deg); }
+  .layers span { border-radius: 50%; box-shadow: 1rem -0.65rem 0 var(--mcrea-blue); transform: translate(-0.4rem, 0.25rem); }
+  .knot span { border: 0.6rem solid var(--accent); border-radius: 0 50% 0 50%; background: transparent; transform: rotate(-15deg); }
+  .category-copy { padding: clamp(1rem, 2vw, 1.35rem); }
+  .category p, .steps p, details p { margin-top: 0.55rem; color: var(--soft-ink); }
+  .category .audience { color: var(--accent); font-size: 0.9rem; font-weight: 650; }
+  .process { background: var(--accent); color: var(--paper); }
+  .process h2, .process h3, .process p { color: inherit; }
+  .steps li { border-top: 1px solid color-mix(in srgb, var(--paper), transparent 55%); padding-block: 0.85rem; }
+  .step-number { display: inline-block; margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 800; border-bottom: 3px solid var(--mcrea-blue); }
+
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  details p { margin: 0 0 1rem; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; min-height: 48px; padding-block: 0.9rem; cursor: pointer; color: var(--accent); font-weight: 750; }
+  summary::-webkit-details-marker { display: none; }
+  summary span::before { content: "+"; font-size: 1.4rem; line-height: 1; }
+  details[open] summary span::before { content: "−"; }
+  .request { background: var(--tint); }
+  .form-panel {
+    --color-foreground: var(--accent);
+    --color-foreground-muted: var(--soft-ink);
+    --color-accent-500: var(--accent);
+    --color-border-strong: #798c7f;
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    padding: clamp(0.95rem, 3vw, 2rem);
+  }
+
+  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .action:focus-visible { outline-color: var(--accent); }
+
+  @media (min-width: 42rem) {
+    .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+    .category-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 58rem) {
+    .split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  }
+  @media (min-width: 70rem) {
+    .category-grid, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

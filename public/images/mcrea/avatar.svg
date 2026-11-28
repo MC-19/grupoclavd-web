@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="Isotipo M de MCREA">
+<defs><linearGradient id="chromatic"><stop stop-color="#159DDD"/><stop offset=".52" stop-color="#7D6BAD"/><stop offset="1" stop-color="#D60075"/></linearGradient></defs>
+<rect width="192" height="192" rx="30" fill="#FFFFFF"/><g transform="translate(42.24 50.1) scale(1.12 1.02)" fill="url(#chromatic)"><path d="M0 90V6Q0 0 6 0H23L48 36 73 0H90Q96 0 96 6V90H75V34L54 62H42L21 34V90Z"/><path d="M22 0 48 36 36 51 21 34Z" fill="#237AC6"/><path d="M48 36 73 0 75 34 61 52Z" fill="#8D3D9D"/></g>
+</svg>

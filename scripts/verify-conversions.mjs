@@ -30,6 +30,8 @@ async function scenario(name, test, options = {}) {
     const url = request.url();
     if (new URL(url).hostname === 'api.web3forms.com') {
       state.submissions++;
+      const submission = new Response(request.postDataBuffer(), { headers: { "Content-Type": request.headers()["content-type"] } });
+      state.lastSubmission = await submission.formData();
       if (state.response.delay) await new Promise(resolve => setTimeout(resolve, state.response.delay));
       if (state.response.networkError) return route.abort();
       return route.fulfill({ status: state.response.status, contentType: 'application/json', body: state.response.invalidJSON ? 'invalid' : JSON.stringify({ success: state.response.success }) });
@@ -78,8 +80,64 @@ async function submit(page, success) {
 }
 try {
   browser = await chromium.launch({ headless: true });
+  await scenario('Personalizados: navegación, solicitud y atribución', async (page, state) => {
+    for (const width of [320, 390, 768, 900, 1024, 1152, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto(`${base}/personalizados/`);
+      assert.equal(await page.locator('h1').count(), 1);
+      const logo = page.getByRole('img', { name: 'MCREA by GrupoClavD' });
+      await logo.evaluate(image => image.decode());
+      assert.equal(await logo.evaluate(image => image.naturalWidth), 420);
+      assert.equal(await page.getByRole('link', { name: 'MCREA by GrupoClavD' }).getAttribute('href'), '/personalizados/');
+      assert.equal(await page.getByRole('link', { name: 'Ir a GrupoClavD' }).getAttribute('href'), '/');
+      for (const id of ['preguntas', 'solicitud']) {
+        const columns = await page.locator(`#${id} .split`).evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+        assert.equal(columns, width >= 928 ? 2 : 1, `Columnas de ${id} a ${width}px`);
+      }
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.grupoclavd.com/personalizados/');
+      const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('body *'))
+        .filter(element => element.getBoundingClientRect().right > innerWidth + 1)
+        .map(element => element.id || element.tagName).slice(0, 12));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Desbordamiento a ${width}px: ${overflow.join(', ')}`);
+    }
+    await page.setViewportSize({ width: 900, height: 850 });
+    await page.locator('#menu-button').click();
+    const mobileNavigation = page.getByRole('navigation', { name: 'Navegación móvil' });
+    assert.ok(await mobileNavigation.getByRole('link', { name: 'Blog', exact: true }).isVisible());
+    assert.ok(await mobileNavigation.getByRole('link', { name: 'Personalizados', exact: true }).isVisible());
+    await page.setViewportSize({ width: 1440, height: 850 });
+    const navigation = page.getByRole('navigation', { name: 'Navegación principal', exact: true });
+    assert.ok(await navigation.getByRole('link', { name: 'Blog', exact: true }).isVisible());
+    await accept(page);
+    for (const [label, id] of [['Explorar categorías', 'catalogo'], ['Cómo funciona', 'proceso'], ['Preguntas frecuentes', 'preguntas']]) {
+      await page.getByRole('main').getByRole('link', { name: label, exact: true }).click();
+      assert.equal(new URL(page.url()).hash, `#${id}`);
+      await page.waitForFunction(id => {
+        const top = document.getElementById(id).getBoundingClientRect().top;
+        return top >= document.querySelector('header').getBoundingClientRect().bottom && top < 145;
+      }, id);
+    }
+    const question = page.locator('#preguntas summary').first();
+    await question.focus();
+    await question.press('Enter');
+    assert.ok(await page.locator('#preguntas details').first().evaluate(element => element.open));
+    await page.getByRole('main').getByRole('link', { name: 'Solicitar presupuesto', exact: true }).click();
+    assert.equal(new URL(page.url()).hash, '#solicitud');
+    assert.equal(await page.locator('#contact-topic').inputValue(), 'Consulta sobre productos personalizados');
+    await fill(page);
+    await page.selectOption('#contact-product', 'Bolsas y accesorios');
+    await page.fill('#contact-quantity', '100');
+    await submit(page, true);
+    assert.equal(state.submissions, 1);
+    assert.equal(state.lastSubmission.get('Área comercial'), 'Productos personalizados');
+    assert.equal(state.lastSubmission.get('Tipo de producto'), 'Bolsas y accesorios');
+    assert.equal(state.lastSubmission.get('Cantidad aproximada'), '100');
+    assert.deepEqual((await events(page, 'generate_lead')).map(lead => lead.lead_source), ['personalizados']);
+  });
   await scenario('Sin consentimiento: sin etiqueta ni lead, formulario operativo', async (page, state) => {
-    await contact(page); await fill(page); await submit(page, true);
+    await contact(page);
+    assert.equal(await page.locator('#contact-product, #contact-quantity').count(), 0);
+    await fill(page); await submit(page, true);
     assert.equal(state.submissions, 1); assert.equal(state.tagLoads, 0); assert.equal(state.collection.length, 0);
     assert.equal((await events(page, 'generate_lead')).length, 0);
   });
