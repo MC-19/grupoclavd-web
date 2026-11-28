@@ -87,7 +87,13 @@ try {
       assert.equal(await page.locator('h1').count(), 1);
       const logo = page.getByRole('img', { name: 'MCREA by GrupoClavD' });
       await logo.evaluate(image => image.decode());
-      assert.equal(await logo.evaluate(image => image.naturalWidth), 433);
+      assert.equal(await logo.evaluate(image => image.naturalWidth), 420);
+      assert.equal(await page.getByRole('link', { name: 'MCREA by GrupoClavD' }).getAttribute('href'), '/personalizados/');
+      assert.equal(await page.getByRole('link', { name: 'Ir a GrupoClavD' }).getAttribute('href'), '/');
+      for (const id of ['preguntas', 'solicitud']) {
+        const columns = await page.locator(`#${id} .split`).evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+        assert.equal(columns, width >= 928 ? 2 : 1, `Columnas de ${id} a ${width}px`);
+      }
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.grupoclavd.com/personalizados/');
       const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('body *'))
         .filter(element => element.getBoundingClientRect().right > innerWidth + 1)
@@ -103,6 +109,18 @@ try {
     const navigation = page.getByRole('navigation', { name: 'Navegación principal', exact: true });
     assert.ok(await navigation.getByRole('link', { name: 'Blog', exact: true }).isVisible());
     await accept(page);
+    for (const [label, id] of [['Explorar categorías', 'catalogo'], ['Cómo funciona', 'proceso'], ['Preguntas frecuentes', 'preguntas']]) {
+      await page.getByRole('main').getByRole('link', { name: label, exact: true }).click();
+      assert.equal(new URL(page.url()).hash, `#${id}`);
+      await page.waitForFunction(id => {
+        const top = document.getElementById(id).getBoundingClientRect().top;
+        return top >= document.querySelector('header').getBoundingClientRect().bottom && top < 145;
+      }, id);
+    }
+    const question = page.locator('#preguntas summary').first();
+    await question.focus();
+    await question.press('Enter');
+    assert.ok(await page.locator('#preguntas details').first().evaluate(element => element.open));
     await page.getByRole('main').getByRole('link', { name: 'Solicitar presupuesto', exact: true }).click();
     assert.equal(new URL(page.url()).hash, '#solicitud');
     assert.equal(await page.locator('#contact-topic').inputValue(), 'Consulta sobre productos personalizados');

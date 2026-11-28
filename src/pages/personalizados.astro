@@ -21,6 +21,7 @@ const faq = [
 ];
 
 const { colors, visuals } = brand;
+const { src: logoSrc, width: logoWidth, height: logoHeight } = visuals.logo;
 
 const breadcrumbs = [
   { name: "GrupoClavD", href: paths.home },
@@ -38,8 +39,8 @@ const breadcrumbs = [
       <Container>
         <div class="hero">
           <div class="hero-copy">
-            <a class="brand-lockup" href={brand.endorsement.href} aria-label={`${brand.name} ${brand.endorsement.label} · Ir a GrupoClavD`}>
-              <img {...visuals.logo} alt={`${brand.name} ${brand.endorsement.label}`} fetchpriority="high" />
+            <a class="brand-lockup" href={brand.href}>
+              <img src={logoSrc} width={logoWidth} height={logoHeight} alt={`${brand.name} ${brand.endorsement.label}`} fetchpriority="high" />
             </a>
             <h1>{brand.tagline}</h1>
             <p class="descriptor">{brand.descriptor}</p>
@@ -48,6 +49,7 @@ const breadcrumbs = [
               <a class="action" href="#solicitud">Solicitar presupuesto <span aria-hidden="true">↘</span></a>
               <a class="secondary-action" href="#catalogo">Explorar categorías</a>
             </div>
+            <a class="parent-link" href={brand.endorsement.href}>Ir a {brand.endorsement.name}</a>
           </div>
           {visuals.hero ? <img class="hero-art" {...visuals.hero} /> : (
             <div class="hero-art composition" aria-hidden="true">
@@ -101,26 +103,30 @@ const breadcrumbs = [
     </section>
 
     <section id="preguntas" class="section">
-      <Container class="split">
-        <h2>Preguntas frecuentes</h2>
-        <div>
-          {faq.map((item) => (
-            <details>
-              <summary>{item.question}<span aria-hidden="true"></span></summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
+      <Container>
+        <div class="split">
+          <h2>Preguntas frecuentes</h2>
+          <div>
+            {faq.map((item) => (
+              <details>
+                <summary>{item.question}<span aria-hidden="true"></span></summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
 
     <section id="solicitud" class="section request">
-      <Container class="split">
-        <div>
-          <h2>Solicita un presupuesto</h2>
-          <p class="section-copy">Atendemos consultas de particulares, pequeños negocios, academias, clubes y asociaciones de Elche y Alicante.</p>
+      <Container>
+        <div class="split">
+          <div>
+            <h2>Solicita un presupuesto</h2>
+            <p class="section-copy">Atendemos consultas de particulares, pequeños negocios, academias, clubes y asociaciones de Elche y Alicante.</p>
+          </div>
+          <div class="form-panel"><ContactForm area="personalizados" productChoices={personalizedCategories} /></div>
         </div>
-        <div class="form-panel"><ContactForm area="personalizados" productChoices={personalizedCategories} /></div>
       </Container>
     </section>
   </div>
@@ -140,10 +146,11 @@ const breadcrumbs = [
   .intro { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
   .hero, .split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
   .hero { align-items: center; }
-  .brand-lockup { display: block; width: min(100%, 18rem); margin-bottom: clamp(0.9rem, 2vw, 1.5rem); }
+  .brand-lockup { display: block; width: min(100%, 21rem); margin-bottom: clamp(0.9rem, 2vw, 1.5rem); }
   .brand-lockup img { display: block; width: 100%; height: auto; }
   .secondary-action, .section-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 0.23em; }
-  .section-nav a:hover, .secondary-action { text-decoration: underline; }
+  .section-nav a:hover, .secondary-action, .parent-link { text-decoration: underline; }
+  .parent-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.4rem; color: var(--soft-ink); font-size: 0.875rem; text-underline-offset: 0.2em; }
 
   h1, h2, h3 { color: var(--accent); font-weight: 800; line-height: 1.08; }
   h1, h2 { letter-spacing: -0.05em; }
@@ -169,13 +176,13 @@ const breadcrumbs = [
   .section, .category { scroll-margin-top: 7rem; }
   .category-grid, .steps { display: grid; gap: 1rem; margin-top: 1.8rem; }
   .category { overflow: hidden; border: 1px solid var(--line); border-radius: 0.6rem; background: #fffdf8; }
-  .category-art { height: clamp(5.5rem, 12vw, 9rem); display: grid; place-items: center; overflow: hidden; background: var(--tint); }
+  .category-art { aspect-ratio: 5 / 2; min-height: 5.5rem; display: grid; place-items: center; overflow: hidden; background: var(--tint); }
   .category-art span { display: block; width: 3.55rem; aspect-ratio: 1; background: var(--accent); }
   .fold span { border-radius: 50% 8% 30% 8%; transform: rotate(-18deg); }
   .weave span { border-radius: 5%; background: repeating-linear-gradient(135deg, var(--accent) 0 8px, transparent 8px 13px); transform: rotate(13deg); }
   .layers span { border-radius: 50%; box-shadow: 1rem -0.65rem 0 var(--mcrea-blue); transform: translate(-0.4rem, 0.25rem); }
   .knot span { border: 0.6rem solid var(--accent); border-radius: 0 50% 0 50%; background: transparent; transform: rotate(-15deg); }
-  .category-copy { padding: 1.25rem; }
+  .category-copy { padding: clamp(1rem, 2vw, 1.35rem); }
   .category p, .steps p, details p { margin-top: 0.55rem; color: var(--soft-ink); }
   .category .audience { color: var(--accent); font-size: 0.9rem; font-weight: 650; }
   .process { background: var(--accent); color: var(--paper); }

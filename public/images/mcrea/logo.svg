@@ -1,4 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="433" height="180" viewBox="0 0 433 180" role="img" aria-label="MCREA by GrupoClavD">
-<defs></defs>
-<rect width="433" height="180" fill="#FFFAF1"/><g transform="translate(24 18)"><g><rect x="0" width="71" height="100" rx="9" fill="#159DDD"/><rect x="76" width="62" height="100" rx="9" fill="#4C58A8"/><rect x="143" width="62" height="100" rx="9" fill="#75459C"/><rect x="210" width="62" height="100" rx="9" fill="#9E2385"/><path d="M10 0H20C24 0 25 3 23 6C20 11 23 16 31 16C39 16 42 11 39 6C37 3 40 0 44 0H92Q101 0 101 9V91Q101 100 92 100H45C41 100 39 97 39 94C40 89 36 85 31 85C24 85 21 89 22 94C22 98 20 100 16 100H9C3 100 0 96 0 91C0 85 7 82 13 78C21 72 22 66 19 61C16 57 17 53 22 49L34 40C40 35 39 29 35 27C31 25 27 27 25 32C23 38 17 42 12 46C8 49 8 54 12 58C17 65 11 71 5 72C2 72 0 71 0 68V57C0 52 3 50 7 48C12 45 12 40 8 37C5 34 0 37 0 33V29C0 25 7 25 10 21C14 17 12 12 7 12H0V9Q0 0 10 0Z M 34 71 a 6 6 0 1 0 -12 0 a 6 6 0 1 0 12 0 Z" fill-rule="evenodd" fill="#D60075" transform="translate(277)"/></g><g fill="none" stroke="white"><path d="M20 76V24L36 51 52 24V76" transform="translate(0)" stroke-width="9" stroke-linecap="square" stroke-linejoin="round"/><path d="M51 35C49 27 45 23 37 23 26 23 20 30 20 42V58C20 70 26 77 37 77 45 77 49 73 51 65" transform="translate(72)" stroke-width="9" stroke-linecap="square" stroke-linejoin="round"/><path d="M21 76V24H37C47 24 52 30 52 39 52 48 47 54 37 54H21M37 54L53 76" transform="translate(139)" stroke-width="9" stroke-linecap="square" stroke-linejoin="round"/><path d="M51 24H22V76H51M22 49H47" transform="translate(206)" stroke-width="9" stroke-linecap="square" stroke-linejoin="round"/><path d="M22 76L38 24 54 76M28 58H48" transform="translate(304)" stroke-width="9" stroke-linecap="square" stroke-linejoin="round"/></g></g><text x="216.5" y="150" text-anchor="middle" fill="#0A1426" font-family="Noto Sans, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing=".7">by GrupoClavD</text><path d="M24 142H111" stroke="#159DDD" stroke-width="2.5"/><path d="M322 142H409" stroke="#D60075" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="164" viewBox="0 0 420 164" role="img" aria-label="MCREA by GrupoClavD">
+  <rect width="420" height="164" fill="#FFFAF1"/>
+  <g transform="translate(20 14)">
+    <g>
+    <rect x="3" width="66" height="100" rx="9" fill="#159DDD"/>
+    <rect x="75" width="66" height="100" rx="9" fill="#4C58A8"/>
+    <rect x="147" width="66" height="100" rx="9" fill="#75459C"/>
+    <rect x="219" width="66" height="100" rx="9" fill="#9E2385"/>
+    <path d="M9 0H20C23 0 24 3 23 6C21 11 25 15 31 15S41 11 39 6C38 3 40 0 44 0H80Q89 0 89 9V91Q89 100 80 100H44C40 100 38 97 39 94C41 89 36 85 31 85S21 89 23 94C24 97 22 100 18 100H9Q0 100 0 91C0 85 5 82 11 78C19 73 22 67 18 61C15 56 17 51 22 47L32 39C38 34 38 29 34 27C30 25 27 27 25 32C23 37 18 41 12 45C7 48 6 53 10 57C15 62 11 69 5 70Q0 71 0 66V55C0 51 3 48 7 45C11 42 11 38 7 36Q0 35 0 31V26C0 23 4 23 7 20C11 17 9 13 5 12Q0 12 0 9Q0 0 9 0Z M33 70a5.5 5.5 0 1 0 -11 0a5.5 5.5 0 1 0 11 0Z" fill="#D60075" fill-rule="evenodd" transform="translate(291)"/>
+    </g>
+    <g fill="none" stroke="white" stroke-width="9" stroke-linecap="square" stroke-linejoin="round">
+      <path d="M20 76V24L36 51 52 24V76" transform="translate(0)"/>
+      <path d="M51 35C49 27 45 23 37 23 26 23 20 30 20 42V58C20 70 26 77 37 77 45 77 49 73 51 65" transform="translate(71)"/>
+      <path d="M21 76V24H37C47 24 52 30 52 39 52 48 47 54 37 54H21M37 54L53 76" transform="translate(143)"/>
+      <path d="M51 24H22V76H51M22 49H47" transform="translate(215)"/>
+      <path d="M22 76L38 24 54 76M28 58H48" transform="translate(307)"/>
+    </g>
+  </g>
+  <text x="210" y="139" text-anchor="middle" fill="#0A1426" font-family="Noto Sans, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing=".65">by GrupoClavD</text>
+  <path d="M23 132H117" stroke="#159DDD" stroke-width="2.2"/>
+  <path d="M303 132H400" stroke="#D60075" stroke-width="2.2"/>
 </svg>
