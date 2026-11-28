@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/ui/Container.astro";
+import { paths } from "../data/navigation";
+
+const categories = [
+  {
+    title: "Bolsas y accesorios",
+    description: "Bolsas de tela, bolsas para calzado y otros accesorios con nombres o logotipos, según disponibilidad y técnica.",
+    examples: "Escuelas de baile, asociaciones y eventos",
+    icon: "01",
+  },
+  {
+    title: "Textil personalizado",
+    description: "Camisetas, prendas y artículos textiles personalizados bajo presupuesto y tras confirmar materiales y producción.",
+    examples: "Equipos, pequeños negocios y regalos",
+    icon: "02",
+  },
+  {
+    title: "Pegatinas y vinilos",
+    description: "Adhesivos, etiquetas, nombres y pequeños diseños para personalizar objetos o dar visibilidad a una marca.",
+    examples: "Particulares, marcas y comercios",
+    icon: "03",
+  },
+  {
+    title: "Regalos y detalles",
+    description: "Ideas personalizadas para celebraciones, recuerdos y campañas. Estudiamos cada artículo antes de confirmar el encargo.",
+    examples: "Cumpleaños, celebraciones y eventos",
+    icon: "04",
+  },
+];
+
+const steps = [
+  { number: "01", title: "Cuéntanos tu idea", text: "Indica el artículo, la cantidad aproximada, el diseño o nombre y la fecha en que lo necesitas." },
+  { number: "02", title: "Revisamos las opciones", text: "Comprobamos materiales, técnica, cantidades y disponibilidad antes de darte un presupuesto." },
+  { number: "03", title: "Confirmamos el diseño", text: "Te indicamos el acabado y las condiciones del encargo para que puedas aprobarlo antes de producir." },
+  { number: "04", title: "Preparamos el pedido", text: "Tras la confirmación, coordinamos la producción y acordamos la entrega." },
+];
+
+const faq = [
+  { question: "¿Puedo pedir pocas unidades?", answer: "Depende del producto y de la técnica de personalización. Indícanos la cantidad que necesitas y te confirmaremos las opciones." },
+  { question: "¿Tengo que llevar el diseño?", answer: "Puedes enviarnos tu logotipo, nombre o una referencia. Te diremos si el archivo sirve para producir y si necesita preparación de diseño." },
+  { question: "¿Cuánto cuesta y cuánto tarda?", answer: "Se calcula según el artículo, la cantidad, el acabado y la entrega. Confirmamos el precio y el plazo antes de aceptar cada encargo." },
+];
+
+const contactHref = `${paths.contact}?area=personalizados`;
+---
+
+<BaseLayout
+  title="ClavD Personaliza | Artículos personalizados para particulares y pequeños negocios"
+  description="ClavD Personaliza, una línea de GrupoClavD para bolsas, textil, adhesivos y detalles personalizados en Elche. Cuéntanos tu idea y solicita presupuesto."
+>
+  <section class="relative isolate overflow-hidden bg-(--color-surface-muted) py-16 sm:py-20 lg:py-24">
+    <div class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-(--color-primary-100) opacity-80 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-32 left-1/4 size-80 rounded-full bg-(--color-accent-100) opacity-60 blur-3xl" aria-hidden="true"></div>
+    <Container class="relative">
+      <div class="max-w-4xl">
+        <p class="inline-flex rounded-full border border-(--color-border-strong) bg-white px-4 py-2 text-sm font-bold tracking-wide text-(--color-foreground-muted)">Una línea de GrupoClavD</p>
+        <p class="mt-8 text-sm font-black uppercase tracking-[0.22em] text-(--color-accent-600)">Personalizados para personas e ideas</p>
+        <h1 class="mt-3 text-5xl font-black leading-[1.08] tracking-tight text-(--color-foreground) sm:text-6xl lg:text-7xl">ClavD <span class="text-(--color-primary-700)">Personaliza</span></h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-(--color-foreground-muted) sm:text-xl">De una bolsa con el logo de tu escuela a un detalle para alguien especial. Personalizamos artículos para particulares, pequeños negocios, asociaciones y eventos.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={contactHref} class="btn-primary">Cuéntanos qué necesitas <span aria-hidden="true">→</span></a>
+          <a href="#catalogo" class="inline-flex min-h-11 items-center justify-center rounded-lg border border-(--color-border-strong) bg-white px-5 py-3 font-semibold text-(--color-foreground) transition hover:border-(--color-primary-600)">Explorar opciones</a>
+        </div>
+        <p class="mt-5 text-sm text-(--color-foreground-muted)">Pedidos por encargo · Presupuesto previo · Sin compra online de momento</p>
+      </div>
+    </Container>
+  </section>
+
+  <section id="catalogo" class="scroll-mt-28 py-16 lg:py-20">
+    <Container>
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-(--color-accent-600)">Qué podemos estudiar para ti</p>
+        <h2 class="mt-3 text-3xl font-black text-(--color-foreground) sm:text-4xl">Personaliza lo que tengas en mente</h2>
+        <p class="mt-4 leading-relaxed text-(--color-foreground-muted)">Estas son las primeras familias de productos que queremos ofrecer. Cada encargo se revisa antes de confirmar materiales, precio y disponibilidad.</p>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {categories.map((category) => (
+          <article class="rounded-3xl border border-(--color-border) bg-white p-7 shadow-sm transition hover:shadow-md sm:p-8">
+            <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-(--color-primary-50) font-black text-(--color-primary-700)">{category.icon}</span>
+            <h3 class="mt-5 text-2xl font-black text-(--color-foreground)">{category.title}</h3>
+            <p class="mt-3 leading-relaxed text-(--color-foreground-muted)">{category.description}</p>
+            <p class="mt-5 text-sm font-semibold text-(--color-foreground)">{category.examples}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-(--color-surface-muted) py-16 lg:py-20">
+    <Container>
+      <h2 class="max-w-3xl text-3xl font-black text-(--color-foreground) sm:text-4xl">Cómo funciona tu pedido</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {steps.map((step) => (
+          <article class="rounded-2xl bg-white p-6">
+            <span class="text-xl font-black text-(--color-accent-600)">{step.number}</span>
+            <h3 class="mt-4 text-lg font-black text-(--color-foreground)">{step.title}</h3>
+            <p class="mt-3 leading-relaxed text-(--color-foreground-muted)">{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-16 lg:py-20">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-(--color-accent-600)">Preguntas habituales</p>
+          <h2 class="mt-3 text-3xl font-black text-(--color-foreground) sm:text-4xl">Antes de empezar</h2>
+          <p class="mt-4 text-(--color-foreground-muted)">Queremos que sepas lo que vas a recibir antes de confirmar un pedido.</p>
+        </div>
+        <div class="divide-y divide-(--color-border)">
+          {faq.map((item) => (
+            <details class="group py-5 first:pt-0">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-(--color-foreground)">
+                <span>{item.question}</span><span class="text-(--color-accent-600) group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 leading-relaxed text-(--color-foreground-muted)">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="pb-16 lg:pb-24">
+    <Container>
+      <div class="rounded-3xl bg-(--color-foreground) px-7 py-12 text-white sm:px-12 lg:py-16">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-white/60">¿Tienes una idea?</p>
+        <h2 class="mt-3 max-w-3xl text-3xl font-black sm:text-4xl">Cuéntanos qué quieres personalizar</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-white/75">No hace falta que tengas todo decidido. Dinos el producto, la cantidad y para cuándo lo necesitas; te ayudamos a concretarlo.</p>
+        <a href={contactHref} class="mt-8 inline-flex min-h-11 items-center rounded-xl bg-white px-6 py-3 font-bold text-(--color-foreground) transition hover:bg-(--color-primary-100)">Solicitar propuesta <span class="ml-2" aria-hidden="true">→</span></a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
