@@ -30,7 +30,8 @@ async function scenario(name, test, options = {}) {
     const url = request.url();
     if (new URL(url).hostname === 'api.web3forms.com') {
       state.submissions++;
-      state.lastSubmission = request.postData() ?? "";
+      const submission = new Response(request.postDataBuffer(), { headers: { "Content-Type": request.headers()["content-type"] } });
+      state.lastSubmission = await submission.formData();
       if (state.response.delay) await new Promise(resolve => setTimeout(resolve, state.response.delay));
       if (state.response.networkError) return route.abort();
       return route.fulfill({ status: state.response.status, contentType: 'application/json', body: state.response.invalidJSON ? 'invalid' : JSON.stringify({ success: state.response.success }) });
@@ -80,10 +81,13 @@ async function submit(page, success) {
 try {
   browser = await chromium.launch({ headless: true });
   await scenario('Personalizados: navegación, solicitud y atribución', async (page, state) => {
-    for (const width of [320, 390, 900, 1024, 1152, 1440]) {
+    for (const width of [320, 390, 768, 900, 1024, 1152, 1440]) {
       await page.setViewportSize({ width, height: 850 });
       await page.goto(`${base}/personalizados/`);
       assert.equal(await page.locator('h1').count(), 1);
+      const logo = page.getByRole('img', { name: 'MCREA by GrupoClavD' });
+      await logo.evaluate(image => image.decode());
+      assert.equal(await logo.evaluate(image => image.naturalWidth), 433);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://www.grupoclavd.com/personalizados/');
       const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('body *'))
         .filter(element => element.getBoundingClientRect().right > innerWidth + 1)
@@ -103,13 +107,19 @@ try {
     assert.equal(new URL(page.url()).hash, '#solicitud');
     assert.equal(await page.locator('#contact-topic').inputValue(), 'Consulta sobre productos personalizados');
     await fill(page);
+    await page.selectOption('#contact-product', 'Bolsas y accesorios');
+    await page.fill('#contact-quantity', '100');
     await submit(page, true);
     assert.equal(state.submissions, 1);
-    assert.match(state.lastSubmission, /Productos personalizados/);
+    assert.equal(state.lastSubmission.get('Área comercial'), 'Productos personalizados');
+    assert.equal(state.lastSubmission.get('Tipo de producto'), 'Bolsas y accesorios');
+    assert.equal(state.lastSubmission.get('Cantidad aproximada'), '100');
     assert.deepEqual((await events(page, 'generate_lead')).map(lead => lead.lead_source), ['personalizados']);
   });
   await scenario('Sin consentimiento: sin etiqueta ni lead, formulario operativo', async (page, state) => {
-    await contact(page); await fill(page); await submit(page, true);
+    await contact(page);
+    assert.equal(await page.locator('#contact-product, #contact-quantity').count(), 0);
+    await fill(page); await submit(page, true);
     assert.equal(state.submissions, 1); assert.equal(state.tagLoads, 0); assert.equal(state.collection.length, 0);
     assert.equal((await events(page, 'generate_lead')).length, 0);
   });

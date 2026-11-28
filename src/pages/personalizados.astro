@@ -1,5 +1,6 @@
 ---
 import ContactForm from "../components/forms/ContactForm.astro";
+import { personalizedBrand as brand } from "../data/personalizedBrand";
 import { personalizedCategories } from "../data/personalizedCategories";
 import { breadcrumbSchema } from "../lib/seo";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -19,6 +20,8 @@ const faq = [
   { question: "¿Cuánto cuesta y cuánto tarda?", answer: "Se calcula según el artículo, la cantidad, el acabado y la entrega. Confirmamos el precio y el plazo antes de aceptar cada encargo." },
 ];
 
+const { colors, visuals } = brand;
+
 const breadcrumbs = [
   { name: "GrupoClavD", href: paths.home },
   { name: "Productos personalizados", href: paths.personalized },
@@ -26,17 +29,32 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Productos personalizados en Elche y Alicante | GrupoClavD"
-  description="Consulta opciones para personalizar bolsas, ropa, adhesivos y detalles para eventos en Elche y Alicante. Solicita un presupuesto a GrupoClavD."
+  title={`Productos personalizados en Elche y Alicante | ${brand.name}`}
+  description={`${brand.name}, by GrupoClavD. Personaliza bolsas, ropa, adhesivos y regalos en Elche y Alicante. Cuéntanos tu idea y solicita presupuesto.`}
   schemas={[breadcrumbSchema(breadcrumbs, Astro.site!)]}
 >
-  <div class="personalized">
+  <div class="personalized" style={`--paper:${colors.cream};--accent:${colors.green};--mcrea-blue:${colors.blue}`}>
     <section class="intro">
       <Container>
-        <a class="parent-link" href={paths.home}>← GrupoClavD</a>
-        <h1>Productos<br />personalizados</h1>
-        <p>Una bolsa con el logo de tu escuela, prendas para tu equipo o un detalle para una celebración. Cuéntanos tu idea y valoramos cómo hacerla desde Elche.</p>
-        <a class="action" href="#solicitud">Solicitar presupuesto <span aria-hidden="true">↓</span></a>
+        <div class="hero">
+          <div class="hero-copy">
+            <a class="brand-lockup" href={brand.endorsement.href} aria-label={`${brand.name} ${brand.endorsement.label} · Ir a GrupoClavD`}>
+              <img {...visuals.logo} alt={`${brand.name} ${brand.endorsement.label}`} fetchpriority="high" />
+            </a>
+            <h1>{brand.tagline}</h1>
+            <p class="descriptor">{brand.descriptor}</p>
+            <p class="hero-detail">Para regalos, equipos y marcas. Cuéntanos qué tienes en mente y valoramos cómo hacerlo desde Elche.</p>
+            <div class="hero-actions">
+              <a class="action" href="#solicitud">Solicitar presupuesto <span aria-hidden="true">↘</span></a>
+              <a class="secondary-action" href="#catalogo">Explorar categorías</a>
+            </div>
+          </div>
+          {visuals.hero ? <img class="hero-art" {...visuals.hero} /> : (
+            <div class="hero-art composition" aria-hidden="true">
+              <span class="art-solid"></span><span class="art-outline"></span><span class="art-dot"></span>
+            </div>
+          )}
+        </div>
       </Container>
     </section>
 
@@ -55,9 +73,12 @@ const breadcrumbs = [
         <ul class="category-grid">
           {personalizedCategories.map((category) => (
             <li id={category.slug} class="category">
-              <h3>{category.title}</h3>
-              <p>{category.description}</p>
-              <p class="audience">{category.examples}</p>
+              <div class:list={["category-art", category.motif]} aria-hidden="true"><span></span></div>
+              <div class="category-copy">
+                <h3>{category.title}</h3>
+                <p>{category.description}</p>
+                <p class="audience">{category.examples}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -67,9 +88,10 @@ const breadcrumbs = [
     <section id="proceso" class="section process">
       <Container>
         <h2>Cómo funciona</h2>
-        <ol class="steps">
-          {steps.map((step) => (
+        <ol class="steps" role="list">
+          {steps.map((step, index) => (
             <li>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -84,7 +106,7 @@ const breadcrumbs = [
         <div>
           {faq.map((item) => (
             <details>
-              <summary>{item.question}</summary>
+              <summary>{item.question}<span aria-hidden="true"></span></summary>
               <p>{item.answer}</p>
             </details>
           ))}
@@ -98,7 +120,7 @@ const breadcrumbs = [
           <h2>Solicita un presupuesto</h2>
           <p class="section-copy">Atendemos consultas de particulares, pequeños negocios, academias, clubes y asociaciones de Elche y Alicante.</p>
         </div>
-        <ContactForm area="personalizados" />
+        <div class="form-panel"><ContactForm area="personalizados" productChoices={personalizedCategories} /></div>
       </Container>
     </section>
   </div>
@@ -106,118 +128,92 @@ const breadcrumbs = [
 
 <style>
   .personalized {
-    --paper: #fffaf1;
     --ink: #202923;
     --soft-ink: #48554c;
-    --accent: #264f3b;
-    --line: #cfdbc9;
+    --line: #cbd5ca;
+    --tint: #e4ece0;
     background: var(--paper);
     color: var(--ink);
+    font-family: system-ui, sans-serif;
   }
 
-  .intro {
-    padding-block: clamp(3rem, 9vw, 8rem);
-    background: #dcead7;
-  }
+  .intro { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
+  .hero, .split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .hero { align-items: center; }
+  .brand-lockup { display: block; width: min(100%, 18rem); margin-bottom: clamp(0.9rem, 2vw, 1.5rem); }
+  .brand-lockup img { display: block; width: 100%; height: auto; }
+  .secondary-action, .section-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 0.23em; }
+  .section-nav a:hover, .secondary-action { text-decoration: underline; }
 
-  .parent-link,
-  .section-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
+  h1, h2, h3 { color: var(--accent); font-weight: 800; line-height: 1.08; }
+  h1, h2 { letter-spacing: -0.05em; }
+  h1 { font-size: clamp(2.85rem, 7vw, 6.1rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  h3 { font-size: 1.2rem; }
+  .descriptor { margin-top: 1rem; max-width: 26ch; font-size: clamp(1.15rem, 2.4vw, 1.65rem); font-weight: 700; line-height: 1.25; }
+  .hero-detail, .section-copy { margin-top: 0.8rem; max-width: 54ch; color: var(--soft-ink); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 1.35rem; }
+  .action { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 48px; padding: 0.65rem 1rem; border-radius: 0.35rem; background: var(--accent); color: var(--paper); font-weight: 750; }
+  .action:hover { background: var(--ink); }
+  .secondary-action { font-weight: 650; }
 
-  h1, h2 {
-    font-family: Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
-  }
+  .hero-art { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.65rem; }
+  .composition { position: relative; overflow: hidden; background: var(--tint); }
+  .composition span { position: absolute; display: block; }
+  .art-solid { inset: 14% 23% 14% 14%; border-radius: 40% 8% 40% 8%; background: var(--accent); transform: rotate(-12deg); }
+  .art-outline { inset: 26% 12% 17% 31%; border: 3px solid var(--paper); border-radius: 8% 40% 8% 40%; transform: rotate(14deg); }
+  .art-dot { top: 16%; right: 14%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: var(--mcrea-blue); }
 
-  h1 {
-    margin-block: 0.65rem 1.25rem;
-    font-size: clamp(2.65rem, 9vw, 7.5rem);
-  }
+  .section-nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: 0.45rem; border-block: 1px solid var(--line); font-weight: 650; }
+  .section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+  .section, .category { scroll-margin-top: 7rem; }
+  .category-grid, .steps { display: grid; gap: 1rem; margin-top: 1.8rem; }
+  .category { overflow: hidden; border: 1px solid var(--line); border-radius: 0.6rem; background: #fffdf8; }
+  .category-art { height: clamp(5.5rem, 12vw, 9rem); display: grid; place-items: center; overflow: hidden; background: var(--tint); }
+  .category-art span { display: block; width: 3.55rem; aspect-ratio: 1; background: var(--accent); }
+  .fold span { border-radius: 50% 8% 30% 8%; transform: rotate(-18deg); }
+  .weave span { border-radius: 5%; background: repeating-linear-gradient(135deg, var(--accent) 0 8px, transparent 8px 13px); transform: rotate(13deg); }
+  .layers span { border-radius: 50%; box-shadow: 1rem -0.65rem 0 var(--mcrea-blue); transform: translate(-0.4rem, 0.25rem); }
+  .knot span { border: 0.6rem solid var(--accent); border-radius: 0 50% 0 50%; background: transparent; transform: rotate(-15deg); }
+  .category-copy { padding: 1.25rem; }
+  .category p, .steps p, details p { margin-top: 0.55rem; color: var(--soft-ink); }
+  .category .audience { color: var(--accent); font-size: 0.9rem; font-weight: 650; }
+  .process { background: var(--accent); color: var(--paper); }
+  .process h2, .process h3, .process p { color: inherit; }
+  .steps li { border-top: 1px solid color-mix(in srgb, var(--paper), transparent 55%); padding-block: 0.85rem; }
+  .step-number { display: inline-block; margin-bottom: 0.8rem; font-size: 0.9rem; font-weight: 800; border-bottom: 3px solid var(--mcrea-blue); }
 
-  h2 { font-size: clamp(2.1rem, 5vw, 3.75rem); }
-  h3 { font-size: 1.25rem; font-weight: 700; }
-
-  .intro p, .section-copy {
-    max-width: 56ch;
-    font-size: 1.125rem;
-    color: var(--soft-ink);
-  }
-
-  .action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 48px;
-    margin-top: 1.75rem;
-    padding: 0.7rem 1.3rem;
-    border-radius: 0.4rem;
-    background: var(--accent);
-    color: white;
-    font-weight: 700;
-  }
-
-  .action:hover { background: #183629; }
-
-  .section-nav {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: clamp(1rem, 4vw, 2.5rem);
-    padding-block: 0.45rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .section {
-    padding-block: clamp(3rem, 7vw, 6rem);
-    scroll-margin-top: 7rem;
-  }
-
-  .section-copy { margin-top: 1rem; }
-
-  .category-grid, .steps {
-    display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .category {
-    padding: clamp(1.25rem, 4vw, 2.5rem);
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: white;
-    scroll-margin-top: 7rem;
-  }
-
-  .category p, .steps p, details p { margin-top: 0.6rem; color: var(--soft-ink); }
-  .category .audience { margin-top: 1rem; font-weight: 600; color: var(--accent); }
-  .process { background: #edf2e8; }
-  .steps { padding-inline-start: 1.4rem; list-style: decimal; }
-  .steps li { padding-inline-start: 0.35rem; }
-  .steps li::marker { color: var(--accent); font-weight: 700; }
-
-  .split { display: grid; gap: 2rem; }
   details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
   details p { margin: 0 0 1rem; }
-  summary { min-height: 44px; padding-block: 0.9rem; cursor: pointer; font-weight: 700; }
-  .request { background: #dcead7; }
-
-  a:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; min-height: 48px; padding-block: 0.9rem; cursor: pointer; color: var(--accent); font-weight: 750; }
+  summary::-webkit-details-marker { display: none; }
+  summary span::before { content: "+"; font-size: 1.4rem; line-height: 1; }
+  details[open] summary span::before { content: "−"; }
+  .request { background: var(--tint); }
+  .form-panel {
+    --color-foreground: var(--accent);
+    --color-foreground-muted: var(--soft-ink);
+    --color-accent-500: var(--accent);
+    --color-border-strong: #798c7f;
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    padding: clamp(0.95rem, 3vw, 2rem);
   }
+
+  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .action:focus-visible { outline-color: var(--accent); }
 
   @media (min-width: 42rem) {
+    .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
     .category-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
   @media (min-width: 58rem) {
-    .split { grid-template-columns: 2fr 3fr; gap: 4rem; align-items: start; }
+    .split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  }
+  @media (min-width: 70rem) {
+    .category-grid, .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>

@@ -1,9 +1,10 @@
 ---
 interface Props {
   area?: "personalizados";
+  productChoices?: readonly { title: string }[];
 }
 
-const { area } = Astro.props;
+const { area, productChoices } = Astro.props;
 const personalizedTopic = "Consulta sobre productos personalizados";
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 const ready = Boolean(accessKey);
@@ -43,9 +44,26 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
     <label for="contact-topic" class="font-semibold text-(--color-foreground)">Asunto <span aria-hidden="true">*</span></label>
     <input id="contact-topic" name="Asunto" type="text" value={area ? personalizedTopic : undefined} required maxlength="160" class={inputClass} />
   </div>
+  {area && productChoices && (
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="contact-product" class="font-semibold text-(--color-foreground)">Tipo de producto</label>
+        <select id="contact-product" name="Tipo de producto" class={inputClass}>
+          <option value="">Selecciona una categoría</option>
+          {productChoices.map(({ title }) => <option value={title}>{title}</option>)}
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div>
+        <label for="contact-quantity" class="font-semibold text-(--color-foreground)">Cantidad aproximada</label>
+        <input id="contact-quantity" name="Cantidad aproximada" type="number" min="1" step="1" inputmode="numeric" class={inputClass} />
+      </div>
+    </div>
+  )}
+
   <div>
     <label for="contact-message" class="font-semibold text-(--color-foreground)">Mensaje <span aria-hidden="true">*</span></label>
-    {area && <p id="contact-message-help" class="mt-1 text-sm text-(--color-foreground-muted)">Indica el artículo, la cantidad aproximada, la fecha y qué quieres personalizar.</p>}
+    {area && <p id="contact-message-help" class="mt-1 text-sm text-(--color-foreground-muted)">Indica qué quieres personalizar y para cuándo lo necesitas.</p>}
     <textarea id="contact-message" aria-describedby={area ? "contact-message-help" : undefined} name="message" required maxlength="12000" rows="7" class={inputClass}></textarea>
   </div>
 
@@ -116,7 +134,7 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
       if (isPersonalized) formData.set("Área comercial", "Productos personalizados");
       const topic = String(formData.get("Asunto") ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
       formData.set("subject", `Nueva consulta GrupoClavD: ${topic}`);
-      for (const optionalField of ["Empresa", "Teléfono"]) {
+      for (const optionalField of ["Empresa", "Teléfono", "Tipo de producto", "Cantidad aproximada"]) {
         if (!String(formData.get(optionalField) ?? "").trim()) formData.delete(optionalField);
       }
       const response = await fetch(form.action, {
