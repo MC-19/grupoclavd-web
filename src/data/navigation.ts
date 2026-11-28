@@ -46,6 +46,7 @@ export const mainNavigation: readonly NavigationItem[] = [
   { name: "Inicio", href: paths.home },
   { name: "Servicios", href: paths.services, children: serviceNavigation },
   { name: "Proyectos", href: paths.projects },
+  { name: "Blog", href: paths.blog },
   { name: "Personalizados", href: paths.personalized },
   { name: "Contacto", href: paths.contact },
   { name: "Presupuesto", href: paths.quote },
@@ -59,7 +60,7 @@ export const footerNavigation = {
     { name: "Señalética", href: paths.wayfinding },
   ],
   solutions: [
-    { name: "Personalizados — ClavD Personaliza", href: paths.personalized },
+    { name: "Productos personalizados", href: paths.personalized },
     { name: "Franquicias y cadenas", href: paths.franchises },
     {
       name: "Implantación de imagen corporativa",

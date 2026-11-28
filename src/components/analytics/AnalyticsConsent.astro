@@ -86,12 +86,13 @@ const measurementId = "G-9JF2L5RGN9";
     function track(eventName, params = {}) {
       if (consent !== "granted" || !analyticsLoaded || !allowedEvents.has(eventName)) return;
       if (eventName === "generate_lead") {
+        const { lead_source: leadSource } = params;
         // Una respuesta satisfactoria tiene un ID propio; repetirla no suma otro lead.
         if (typeof params.event_id !== "string" || !params.event_id || trackedLeads.has(params.event_id)) return;
         trackedLeads.add(params.event_id);
         params = {
           event_id: params.event_id,
-          lead_source: params.lead_source === "quote" ? "quote" : "contact",
+          lead_source: leadSource === "quote" || leadSource === "personalizados" ? leadSource : "contact",
         };
       } else {
         params = {};
