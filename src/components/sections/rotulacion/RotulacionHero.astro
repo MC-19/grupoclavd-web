@@ -1,7 +1,6 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import ButtonLink from "@/components/ui/ButtonLink.astro";
-import { paths } from "@/data/navigation";
+import ServiceContactActions from "@/components/sections/services/ServiceContactActions.astro";
 import { Image } from "astro:assets";
 
 import heroRotulacion from "@/assets/images/Rotulacion/CTA_rotulacion.png";
@@ -34,18 +33,7 @@ import heroRotulacion from "@/assets/images/Rotulacion/CTA_rotulacion.png";
           Elche para negocios de Alicante y proyectos en toda España.
         </p>
 
-        <div class="mt-7 flex flex-wrap gap-4">
-          <ButtonLink href={paths.quote}>
-            Solicitar presupuesto
-          </ButtonLink>
-
-          <ButtonLink
-            href="#tipos-rotulacion"
-            variant="secondary"
-          >
-            Ver tipos de rotulación
-          </ButtonLink>
-        </div>
+        <ServiceContactActions sectionHref="#tipos-rotulacion" sectionLabel="Ver tipos de rotulación" />
       </div>
 
       <div class="aspect-4/3 overflow-hidden rounded-2xl">

@@ -4,8 +4,10 @@ import Container from "@/components/ui/Container.astro";
 import ProjectCard from "@/components/sections/projects/ProjectCard.astro";
 import { relatedProjectsFor } from "@/data/projectConnections";
 import { paths } from "@/data/navigation";
+import { serviceInquiryForPath } from "@/data/serviceInquiries";
 
 const related = relatedProjectsFor(Astro.url.pathname);
+const inquiry = serviceInquiryForPath(Astro.url.pathname);
 ---
 
 {related && related.projects.length > 0 && (
@@ -21,7 +23,7 @@ const related = relatedProjectsFor(Astro.url.pathname);
       </div>
       <div class="mt-8 flex flex-wrap gap-4">
         <ButtonLink href={paths.projects} variant="secondary">Ver todos los proyectos</ButtonLink>
-        <ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink>
+        <ButtonLink href={inquiry?.href ?? paths.quote}>Solicitar presupuesto</ButtonLink>
       </div>
     </Container>
   </section>

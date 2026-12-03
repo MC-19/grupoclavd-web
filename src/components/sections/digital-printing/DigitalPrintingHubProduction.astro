@@ -1,6 +1,7 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import ResponsiveImage from "@/components/ui/ResponsiveImage.astro";
+import { paths } from "@/data/navigation";
 import type { DigitalPrintingHubPage } from "@/data/digitalPrinting";
 
 interface Props { page: DigitalPrintingHubPage }
@@ -29,6 +30,10 @@ const { page } = Astro.props;
           <h3 class="text-lg font-bold text-(--color-foreground)">{page.installation.title}</h3>
           <p class="mt-2 leading-relaxed text-(--color-foreground-muted)">{page.installation.intro}</p>
         </div>
+        <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+          <li><a href={`${paths.blog}preparar-archivos-impresion-gran-formato/`} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Cómo preparar archivos de gran formato</a></li>
+          <li><a href={paths.installation} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Servicio de instalación y montaje</a></li>
+        </ul>
       </div>
     </div>
   </Container>

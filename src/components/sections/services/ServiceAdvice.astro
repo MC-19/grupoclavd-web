@@ -2,8 +2,10 @@
 import Container from "@/components/ui/Container.astro";
 import { serviceAdvice } from "@/data/serviceAdvice";
 import { paths } from "@/data/navigation";
+import { serviceInquiryForPath } from "@/data/serviceInquiries";
 
 const advice = serviceAdvice[`${Astro.url.pathname.replace(/\/$/, "")}/`];
+const inquiry = serviceInquiryForPath(Astro.url.pathname);
 ---
 
 {advice && (
@@ -12,7 +14,10 @@ const advice = serviceAdvice[`${Astro.url.pathname.replace(/\/$/, "")}/`];
       <div class="max-w-3xl">
         <h2 id="preparar-presupuesto" class="text-3xl font-black text-(--color-foreground)">Qué necesitamos para valorar tu proyecto</h2>
         <p class="mt-5 text-lg leading-relaxed text-(--color-foreground-muted)">{advice.preparation}</p>
-        <p class="mt-5 leading-relaxed"><a href={paths.contact} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Enviar una consulta sobre este trabajo</a> o <a href={paths.quote} class="font-semibold text-(--color-accent-500) underline underline-offset-4">preparar una solicitud de presupuesto</a>.</p>
+        <p class="mt-5 leading-relaxed">
+          <a href={inquiry?.href ?? paths.contact} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Enviar una consulta sobre este trabajo</a>
+          {inquiry?.estimate && <> o <a href={paths.quote} class="font-semibold text-(--color-accent-500) underline underline-offset-4">calcular una estimación</a></>}.
+        </p>
         <h2 class="mt-10 text-2xl font-black text-(--color-foreground)">Preguntas antes de encargar el trabajo</h2>
         <div class="mt-5 divide-y divide-(--color-border)">
           {advice.questions.map(({ question, answer }) => (

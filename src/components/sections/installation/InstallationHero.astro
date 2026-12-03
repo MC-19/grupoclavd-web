@@ -1,8 +1,7 @@
 ---
-import ButtonLink from "@/components/ui/ButtonLink.astro";
+import ServiceContactActions from "@/components/sections/services/ServiceContactActions.astro";
 import Container from "@/components/ui/Container.astro";
 import ResponsiveImage from "@/components/ui/ResponsiveImage.astro";
-import { paths } from "@/data/navigation";
 ---
 
 <section class="py-12 lg:py-16">
@@ -14,10 +13,7 @@ import { paths } from "@/data/navigation";
         <p class="mt-5 max-w-2xl text-lg leading-relaxed text-(--color-foreground-muted)">
           Desde Elche coordinamos la instalación de rótulos, señalética y gráfica en fachadas, interiores y espacios comerciales de Alicante y del resto de España. Para valorar el montaje, necesitamos conocer la ubicación y las condiciones de acceso.
         </p>
-        <div class="mt-7 flex flex-wrap gap-4">
-          <ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink>
-          <ButtonLink href="#que-instalamos" variant="secondary">Ver qué instalamos</ButtonLink>
-        </div>
+        <ServiceContactActions sectionHref="#que-instalamos" sectionLabel="Ver qué instalamos" />
       </div>
       <div class="aspect-4/3 overflow-hidden rounded-2xl bg-(--color-surface-muted)">
         <ResponsiveImage src="/ImagenesWebClav/Fotos%20Nuevas/instalacion-letras-alcampo-fachada.jpeg" alt="Instalación de letras de Alcampo en una fachada" class="h-full w-full object-cover" loading="eager" fetchpriority="high" />

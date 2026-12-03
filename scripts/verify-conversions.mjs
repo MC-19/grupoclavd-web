@@ -161,8 +161,18 @@ try {
         Storage.prototype.setItem = () => { throw new DOMException('Bloqueado', 'SecurityError'); };
       });
       await page.goto(`${base}/presupuesto/`, { waitUntil: 'networkidle' }); await accept(page);
+      assert.equal((await events(page, 'begin_quote')).length, 0);
+      const pageViewEnabled = await page.evaluate(() => Array.from(window.dataLayer ?? []).some(entry => entry[0] === 'config' && entry[2]?.send_page_view === true));
+      assert.ok(pageViewEnabled, 'La visita al calculador se mide como una vista de página');
+      await page.selectOption('#quote-category', 'vinilos-corte');
+      await page.fill('#quote-width', '0');
+      await page.click('#quote-item-form button[type="submit"]');
+      assert.equal((await events(page, 'begin_quote')).length, 0, 'Un concepto no válido no inicia el presupuesto');
+      await page.selectOption('#quote-category', 'servicios');
+      await page.click('#quote-item-form button[type="submit"]');
       assert.equal((await events(page, 'begin_quote')).length, 1);
       await page.click('#quote-item-form button[type="submit"]');
+      assert.equal((await events(page, 'begin_quote')).length, 1, 'Un segundo concepto no duplica el evento');
       assert.equal(state.submissions, 0); assert.equal((await events(page, 'generate_lead')).length, 0);
       await page.click('#quote-request'); await page.waitForURL('**/contacto/?presupuesto=1*');
       await page.waitForFunction(() => document.querySelector('#contact-topic').value === 'Solicitud de presupuesto personalizado');
@@ -175,6 +185,34 @@ try {
       assert.equal(leads[0].page_location.includes('mensaje='), false);
     });
   }
+  await scenario('Añadir el primer concepto antes del consentimiento no genera un evento retroactivo', async page => {
+    await page.goto(`${base}/presupuesto/`, { waitUntil: 'networkidle' });
+    await page.locator('#analytics-reject').click();
+    await page.click('#quote-item-form button[type="submit"]');
+    assert.equal((await events(page, 'begin_quote')).length, 0);
+    await page.evaluate(() => document.dispatchEvent(new CustomEvent('gc:manage-consent')));
+    await accept(page);
+    assert.equal((await events(page, 'begin_quote')).length, 0);
+  });
+  await scenario('CTA de servicio: contacto con asunto editable, WhatsApp y llamada', async (page, state) => {
+    await page.goto(`${base}/servicios/rotulacion/vehiculos/`);
+    await accept(page);
+    const main = page.locator('main');
+    const whatsapp = new URL(await main.getByRole('link', { name: 'Escribir por WhatsApp' }).getAttribute('href'));
+    assert.equal(whatsapp.origin, 'https://wa.me');
+    assert.equal(whatsapp.pathname, '/34666277080');
+    assert.match(whatsapp.searchParams.get('text'), /rotulación de vehículos/);
+    assert.equal(await main.getByRole('link', { name: 'Llamar' }).getAttribute('href'), 'tel:+34666277080');
+    await main.getByRole('link', { name: 'Solicitar presupuesto' }).first().click();
+    await page.waitForURL('**/contacto/?servicio=vehiculos#contact-form');
+    const topic = page.locator('#contact-topic');
+    assert.equal(await topic.inputValue(), 'Presupuesto de rotulación de vehículos');
+    assert.equal(await topic.isEditable(), true);
+    assert.equal((await events(page, 'generate_lead')).length, 0);
+    assert.equal(state.submissions, 0);
+    await page.goto(`${base}/contacto/?servicio=constructor#contact-form`);
+    assert.equal(await topic.inputValue(), '');
+  }, { viewport: { width: 390, height: 844 } });
   await scenario('Móvil: formulario y banner sin desbordamiento horizontal', async page => {
     await contact(page);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);

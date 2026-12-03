@@ -55,7 +55,6 @@ const measurementId = "G-9JF2L5RGN9";
     const allowedEvents = new Set(["generate_lead", "begin_quote", "click_whatsapp", "click_phone", "click_email"]);
     const trackedLeads = new Set();
     let analyticsLoaded = false;
-    let beginQuoteTracked = false;
     let consent = null;
     try {
       consent = localStorage.getItem(consentKey);
@@ -107,14 +106,6 @@ const measurementId = "G-9JF2L5RGN9";
       }
     }
 
-    function trackBeginQuoteIfNeeded() {
-      if (beginQuoteTracked || consent !== "granted") return;
-      const normalizedPath = `${window.location.pathname.replace(/\/$/, "")}/`;
-      if (normalizedPath !== "/presupuesto/") return;
-      beginQuoteTracked = true;
-      track("begin_quote");
-    }
-
     function loadAnalytics() {
       window[disableKey] = false;
       window.gtag("consent", "update", {
@@ -138,7 +129,6 @@ const measurementId = "G-9JF2L5RGN9";
           allow_ad_personalization_signals: false,
         });
       }
-      trackBeginQuoteIfNeeded();
     }
 
     function saveConsent(value) {

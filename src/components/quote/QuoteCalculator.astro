@@ -126,6 +126,7 @@ const fieldClass =
 
   const categories: Category[] = catalogNode ? JSON.parse(catalogNode.textContent ?? "[]") : [];
   const quoteItems: QuoteItem[] = [];
+  let quoteStarted = false;
   const currency = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
   const decimal = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 3 });
 
@@ -314,6 +315,10 @@ const fieldClass =
     itemError?.classList.add("hidden");
     quoteItems.push(item);
     renderSummary();
+    if (!quoteStarted) {
+      quoteStarted = true;
+      document.dispatchEvent(new CustomEvent("gc:track", { detail: { event: "begin_quote" } }));
+    }
   });
 
   requestButton?.addEventListener("click", () => {

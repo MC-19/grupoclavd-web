@@ -4,7 +4,7 @@ const ready = Boolean(accessKey);
 const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-border-strong) bg-white px-4 py-3 text-(--color-foreground) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-500)";
 ---
 
-<form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+<form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="scroll-mt-28 space-y-6">
   <input type="hidden" name="access_key" value={accessKey} />
   <input type="hidden" name="subject" value="Nueva consulta desde GrupoClavD" />
   <input type="hidden" name="from_name" value="GrupoClavD Web" />
@@ -57,6 +57,8 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
 </form>
 
 <script>
+  import { serviceInquiryLabel } from "@/data/serviceInquiries";
+
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const button = document.querySelector<HTMLButtonElement>("#contact-submit");
   const status = document.querySelector<HTMLElement>("#contact-status");
@@ -64,8 +66,8 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
   let submitting = false;
   const searchParams = new URLSearchParams(window.location.search);
   const quoteParams = new URLSearchParams(window.location.hash.slice(1));
+  const topic = form?.querySelector<HTMLInputElement>("#contact-topic");
   if (searchParams.get("presupuesto") === "1" && form) {
-    const topic = form.querySelector<HTMLInputElement>("#contact-topic");
     const message = form.querySelector<HTMLTextAreaElement>("#contact-message");
     try {
       const storedRequest = sessionStorage.getItem("grupoclavd-quote-request");
@@ -86,6 +88,9 @@ const inputClass = "mt-2 min-h-11 w-full rounded-xl border border-(--color-borde
     if ((topic?.value || message?.value) && status) {
       status.textContent = "Hemos incorporado el desglose de tu estimación. Completa tus datos para enviarla.";
     }
+  } else {
+    const service = serviceInquiryLabel(searchParams.get("servicio"));
+    if (topic && !topic.value && service) topic.value = `Presupuesto de ${service.toLocaleLowerCase("es")}`;
   }
 
   form?.addEventListener("submit", async (event) => {

@@ -2,6 +2,8 @@
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import Container from "@/components/ui/Container.astro";
 import { paths } from "@/data/navigation";
+import { serviceInquiryForPath } from "@/data/serviceInquiries";
+const inquiry = serviceInquiryForPath(Astro.url.pathname);
 ---
 
 <section class="py-16 lg:py-20">
@@ -12,7 +14,7 @@ import { paths } from "@/data/navigation";
       <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
         Explícanos qué quieres comunicar y cómo es tu escaparate. Estudiaremos una propuesta gráfica adaptada a tu marca y al espacio.
       </p>
-      <div class="mt-8 flex justify-center"><ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink></div>
+      <div class="mt-8 flex justify-center"><ButtonLink href={inquiry?.href ?? paths.contact}>Solicitar presupuesto</ButtonLink></div>
     </div>
   </Container>
 </section>

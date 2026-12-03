@@ -23,8 +23,9 @@ for (const file of await htmlFiles('dist')) {
 }
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-assert.equal(urls.length, 46, 'Se conservan las 46 URLs del sitemap');
 assert.equal(new Set(urls).size, urls.length, 'Sin duplicados en sitemap');
+const expectedURLs = [...pages.keys()].filter(path => path !== '/404.html').map(path => domain + path);
+assert.deepEqual(new Set(urls), new Set(expectedURLs), 'El sitemap coincide con las páginas públicas compiladas');
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 const baseline = JSON.parse(await readFile('docs/seo/redirects-baseline.json', 'utf8'));
 assert.deepEqual(config.redirects, baseline, 'Se preservan todos los redirects de Wix y sus destinos');
@@ -70,6 +71,14 @@ for (const [path, html] of pages) {
     const image = attributes(tag);
     if (!image.width || !image.height) imagesWithoutDimensions.push({ page: path, src: image.src });
     if (image.src?.startsWith('/')) await access(join('dist', decodeURIComponent(image.src)));
+  }
+  for (const [tag] of html.matchAll(/<source\b[^>]+>/g)) {
+    const { srcset } = attributes(tag);
+    if (!srcset) continue;
+    for (const candidate of srcset.split(',')) {
+      const [src] = candidate.trim().split(/\s+/);
+      if (src.startsWith('/')) await access(join('dist', decodeURIComponent(src)));
+    }
   }
   if (path.startsWith('/proyectos/') && path !== '/proyectos/') {
     assert.ok(html.includes('Otros trabajos de rotulación e impresión'));
