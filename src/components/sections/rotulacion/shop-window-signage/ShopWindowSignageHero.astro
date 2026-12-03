@@ -1,8 +1,7 @@
 ---
-import ButtonLink from "@/components/ui/ButtonLink.astro";
+import ServiceContactActions from "@/components/sections/services/ServiceContactActions.astro";
 import Container from "@/components/ui/Container.astro";
 import ResponsiveImage from "@/components/ui/ResponsiveImage.astro";
-import { paths } from "@/data/navigation";
 ---
 
 <section class="py-12 lg:py-16">
@@ -13,10 +12,7 @@ import { paths } from "@/data/navigation";
       <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-(--color-foreground-muted)">
         Desarrollamos soluciones gráficas para escaparates comerciales que comunican campañas, promociones e identidad de marca, adaptadas a cada establecimiento.
       </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-4">
-        <ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink>
-        <ButtonLink href="#objetivos-escaparate" variant="secondary">Ver soluciones</ButtonLink>
-      </div>
+      <ServiceContactActions sectionHref="#objetivos-escaparate" centered />
     </div>
     <div class="mt-12 aspect-16/7 overflow-hidden rounded-2xl">
       <ResponsiveImage

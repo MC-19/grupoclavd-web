@@ -1,8 +1,7 @@
 ---
-import ButtonLink from "@/components/ui/ButtonLink.astro";
+import ServiceContactActions from "@/components/sections/services/ServiceContactActions.astro";
 import Container from "@/components/ui/Container.astro";
 import ResponsiveImage from "@/components/ui/ResponsiveImage.astro";
-import { paths } from "@/data/navigation";
 ---
 
 <section class="py-12 lg:py-16">
@@ -33,13 +32,7 @@ import { paths } from "@/data/navigation";
           vehículos y la ubicación para concretar el trabajo.
         </p>
 
-        <div class="mt-7 flex flex-wrap gap-4">
-          <ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink>
-
-          <ButtonLink href="#soluciones-vehiculos" variant="secondary">
-            Ver soluciones
-          </ButtonLink>
-        </div>
+        <ServiceContactActions sectionHref="#soluciones-vehiculos" />
       </div>
 
       <div class="aspect-4/3 overflow-hidden rounded-2xl">

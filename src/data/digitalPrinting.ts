@@ -28,17 +28,17 @@ export type DigitalPrintingDetailPage = CommonPage & {
 
 export const digitalPrintingPages = {
   main: {
-    title: "Impresión digital para empresas | GrupoClavD",
-    description: "Impresión digital para empresas, campañas y espacios comerciales. Producimos soluciones gráficas en gran formato y distintos soportes, adaptadas a cada proyecto.",
+    title: "Impresión digital de gran formato para empresas | GrupoClavD",
+    description: "Impresión de gran formato para empresas desde Elche. Producimos lonas, vinilos, paneles y gráfica para stands, con instalación según el proyecto.",
     eyebrow: "Impresión digital",
-    h1: "Impresión digital para empresas",
-    intro: "Producimos gráfica impresa para campañas, espacios comerciales, eventos y proyectos corporativos. Trabajamos desde Elche para empresas de Alicante y proyectos en toda España. Cada pieza se plantea según el mensaje y el lugar donde se utilizará.",
+    h1: "Impresión en gran formato para empresas",
+    intro: "Imprimimos gráfica de gran formato para comercios, stands, campañas y fachadas. Producimos desde Elche para empresas de Alicante y para proyectos en toda España. Podemos coordinar la instalación según el soporte, el acceso y las fechas del proyecto.",
     image: "/ImagenesWebClav/Fotos%20Que%20si/grafica-decorativa-oficina-interior.jpg",
     imageAlt: "Gráfica de marca aplicada a una pared de oficina",
     solutions: {
       eyebrow: "Qué podemos producir",
-      title: "Soluciones de impresión digital",
-      intro: "Del formato de gran visibilidad a la gráfica que acompaña la experiencia dentro de un local. Elige la solución que mejor responde a tu proyecto.",
+      title: "Lonas, paneles, textiles y vinilos impresos",
+      intro: "Elige el soporte según el lugar de instalación. Una lona puede cubrir una estructura exterior. Un panel rígido conserva su forma en un expositor. Para un cristal o pared, valoramos un vinilo compatible con esa superficie.",
       items: [
         { title: "Lonas y gráfica para vallas", description: "Gráfica de gran formato para soportes exteriores, fachadas y campañas publicitarias.", href: paths.digitalPrintingBanners, image: "/ImagenesWebClav/Fotos%20Que%20si/valla-publicitaria-cepsa-exterior.jpg", imageAlt: "Lona publicitaria de Cepsa en un soporte exterior" },
         { title: "Soportes rígidos y displays", description: "Cartelería, paneles gráficos y expositores para puntos de venta y espacios corporativos.", href: paths.digitalPrintingRigidSupports, image: "/ImagenesWebClav/Fotos%20Que%20si/expositor-biomecanics-punto-venta.jpg", imageAlt: "Expositor gráfico de Biomecanics en un punto de venta" },
@@ -48,21 +48,21 @@ export const digitalPrintingPages = {
     },
     customization: {
       eyebrow: "Cada proyecto es distinto",
-      title: "Producción adaptada a cada proyecto",
-      intro: "Una misma gráfica no funciona igual en un escaparate que en una fachada. Definimos la solución a partir de cómo se verá y dónde se usará.",
+      title: "Qué necesitamos para presupuestar la impresión",
+      intro: "Cuéntanos qué vas a instalar y cuándo debe estar listo. Si aún no tienes el diseño final, comparte una foto del espacio y las medidas aproximadas por WhatsApp o correo para valorar las opciones.",
       image: "/images/work/instalacion-grafica-goldwell.jpg",
       imageAlt: "Profesional instalando una gráfica de gran formato en una pared interior",
       points: [
-        { title: "Dimensiones", description: "Ajustamos la composición al espacio y a la distancia desde la que se leerá." },
-        { title: "Soporte", description: "Elegimos el tipo de solución gráfica en función de su uso previsto." },
-        { title: "Ubicación", description: "Consideramos si la pieza se verá en interior, exterior o en un entorno comercial." },
-        { title: "Uso final", description: "Una campaña temporal y una gráfica de espacio cumplen funciones diferentes." },
+        { title: "Medidas y cantidad", description: "Indica el ancho, el alto y el número de piezas. Si las medidas varían por sede, comparte las de cada ubicación." },
+        { title: "Superficie y uso", description: "Dinos si se trata de cristal, pared, panel o estructura exterior y cuánto tiempo debe permanecer la gráfica." },
+        { title: "Archivo disponible", description: "Si ya tienes un arte final, dinos su formato y escala. Si partes de un logotipo o boceto, compártelo para revisar la preparación." },
+        { title: "Lugar y fechas", description: "Indica la localidad, la fecha de entrega o apertura y si hay horarios de acceso, trabajo en altura o retirada al acabar la campaña." },
       ],
     },
     installation: {
       eyebrow: "Del archivo al espacio",
       title: "Producción e instalación coordinadas",
-      intro: "Podemos acompañar la gráfica desde su preparación hasta su colocación cuando el proyecto lo requiere, cuidando la coherencia del conjunto.",
+      intro: "Podemos producir la gráfica para tu equipo o encargarnos también de la colocación. En el stand de Bistrea hicimos el diseño, la impresión y el montaje. Para la campaña exterior de EITB imprimimos e instalamos la gráfica a partir del diseño del cliente.",
     },
   },
   banners: {

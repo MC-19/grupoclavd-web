@@ -10,6 +10,8 @@ import { canonicalPath, breadcrumbSchema } from "@/lib/seo";
 
 interface Props { project: Project }
 const { project } = Astro.props;
+const coverSizes = "(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 40px)";
+const gallerySizes = "(min-width: 1280px) 596px, (min-width: 1024px) calc((100vw - 88px) / 2), (min-width: 768px) calc((100vw - 72px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 40px)";
 const projectURL = new URL(canonicalPath(Astro.url.pathname), Astro.site!);
 const location = project.details?.find((detail) => detail.label === "Lugar")?.value;
 const breadcrumbs = [
@@ -66,7 +68,7 @@ export function getStaticPaths() {
       {project.description && <div class="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-(--color-foreground-muted)">{project.description.map((paragraph) => <p>{paragraph}</p>)}</div>}
       <p class="mt-6"><a href={paths.quote} class="font-semibold text-(--color-accent-500) underline underline-offset-4">Solicitar presupuesto para un trabajo similar</a></p>
       <div class="mt-10 aspect-16/9 overflow-hidden rounded-2xl bg-(--color-surface-muted)">
-        <ResponsiveImage src={project.cover} alt={project.coverAlt} class={project.preserveFullImage ? "h-full w-full object-contain" : "h-full w-full object-cover"} loading="eager" fetchpriority="high" sizes="100vw" width={1600} height={900} />
+        <ResponsiveImage src={project.cover} alt={project.coverAlt} class={project.preserveFullImage ? "h-full w-full object-contain" : "h-full w-full object-cover"} loading="eager" fetchpriority="high" sizes={coverSizes} width={1600} height={900} />
       </div>
     </Container>
   </section>
@@ -108,7 +110,7 @@ export function getStaticPaths() {
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         {project.gallery?.map((image) => (
           <figure class="overflow-hidden rounded-2xl border border-(--color-border) bg-white">
-            <div class="aspect-4/3 overflow-hidden"><ResponsiveImage src={image.src} alt={image.alt} class={project.preserveFullImage ? "h-full w-full object-contain" : "h-full w-full object-cover"} sizes="(min-width: 768px) 50vw, 100vw" /></div>
+            <div class="aspect-4/3 overflow-hidden"><ResponsiveImage src={image.src} alt={image.alt} class={project.preserveFullImage ? "h-full w-full object-contain" : "h-full w-full object-cover"} sizes={gallerySizes} /></div>
             <figcaption class="p-5 font-medium text-(--color-foreground-muted)">{image.caption}</figcaption>
           </figure>
         ))}

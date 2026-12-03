@@ -163,7 +163,7 @@ export const recentProjects: Project[] = [
     cover: "/images/projects/expositor-roomba-tienda/expositor.jpeg",
     coverAlt: "Vista general del expositor verde de Roomba en tienda",
     preserveFullImage: true,
-    services: [{ label: "Soportes rígidos", href: paths.digitalPrintingRigidSupports }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [{ label: "Soportes rígidos y displays publicitarios", href: paths.digitalPrintingRigidSupports }, { label: "Instalación y montaje", href: paths.installation }],
     gallery: [
       {
         src: "/images/projects/expositor-roomba-tienda/lateral.jpeg",
@@ -180,7 +180,11 @@ export const recentProjects: Project[] = [
     summary: "Montaje de rótulos en el acceso exterior y señalización de los puntos de atención en el interior del local.",
     cover: "/images/projects/rotulacion-fachada-zona-atencion/interior.jpeg",
     coverAlt: "Mostrador con el logotipo de pared e indicadores suspendidos",
-    services: [{ label: "Rotulación", href: paths.signage }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [
+      { label: "Rotulación de fachadas", href: paths.illuminatedSigns },
+      { label: "Señalética para puntos de atención", href: paths.wayfinding },
+      { label: "Instalación y montaje", href: paths.installation },
+    ],
     gallery: [
       {
         src: "/images/projects/rotulacion-fachada-zona-atencion/bastidor.jpeg",
@@ -207,7 +211,11 @@ export const recentProjects: Project[] = [
     summary: "Rótulo luminoso y señalización de categorías, puntos de atención y recogida de pedidos en una tienda de PcComponentes.",
     cover: "/images/projects/rotulacion-interior-pccomponentes/rotulo-luminoso.jpeg",
     coverAlt: "Vista frontal del rótulo luminoso de PcComponentes",
-    services: [{ label: "Rotulación", href: paths.signage }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [
+      { label: "Señalética para espacios comerciales", href: paths.wayfinding },
+      { label: "Letras corpóreas con iluminación", href: paths.dimensionalLetters },
+      { label: "Instalación y montaje", href: paths.installation },
+    ],
     gallery: [
       {
         src: "/images/projects/rotulacion-interior-pccomponentes/letras.jpeg",
@@ -240,7 +248,7 @@ export const recentProjects: Project[] = [
     cover: "/images/projects/rotulo-fachada-mar/rotulo.jpeg",
     coverAlt: "Rótulo de MAR colocado junto al acceso",
     preserveFullImage: true,
-    services: [{ label: "Rotulación", href: paths.signage }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [{ label: "Rotulación de fachadas", href: paths.illuminatedSigns }, { label: "Instalación y montaje", href: paths.installation }],
     gallery: [
       {
         src: "/images/projects/rotulo-fachada-mar/montaje.jpeg",

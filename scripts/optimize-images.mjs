@@ -7,6 +7,11 @@ const distRoot = join(projectRoot, "dist");
 const publicRoot = join(projectRoot, "public");
 const manifestFile = join(projectRoot, "src/data/imageVariants.json");
 const htmlFiles = [];
+const projectsOnly = process.argv.includes("--projects");
+
+function isProjectOriginal(url) {
+  return url.startsWith("/images/projects/") && /\.(?:jpe?g|png)$/i.test(url);
+}
 
 function canonicalUrl(url) {
   return decodeURIComponent(url)
@@ -39,7 +44,7 @@ for (const file of htmlFiles) {
     : [...html.matchAll(/<img[^>]+src="([^"]+)"/g)];
   for (const match of imageSources) {
     const url = canonicalUrl(match[1].split(/[?#]/)[0]);
-    if (url.startsWith("/ImagenesWebClav/") || url === "/images/banderola-comercial-fachada.jpg" || url.startsWith("/images/work/")) {
+    if (isProjectOriginal(url) || (!projectsOnly && (url.startsWith("/ImagenesWebClav/") || url === "/images/banderola-comercial-fachada.jpg" || url.startsWith("/images/work/")))) {
       sources.add(url);
     }
   }
@@ -72,7 +77,7 @@ let generated = 0;
 const existingManifest = existsSync(manifestFile)
   ? JSON.parse(readFileSync(manifestFile, "utf8"))
   : {};
-const manifest = Object.fromEntries(
+const manifest = projectsOnly ? existingManifest : Object.fromEntries(
   Object.entries(existingManifest).filter(([url]) => url.startsWith("/images/projects/")),
 );
 for (const url of sources) {
@@ -87,7 +92,9 @@ for (const url of sources) {
   const base = input.slice(0, -extension.length);
   const urlBase = url.slice(0, -extname(url).length);
   const original = dimensions(input);
-  const targets = original.width <= 640 ? [640] : [640, 1280];
+  const targets = isProjectOriginal(url)
+    ? [...new Set([320, 640, 1280].map((width) => Math.min(width, original.width)))]
+    : original.width <= 640 ? [640] : [640, 1280];
   const variants = [];
 
   for (const target of targets) {

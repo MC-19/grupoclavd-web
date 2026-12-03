@@ -2,6 +2,8 @@
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import Container from "@/components/ui/Container.astro";
 import { paths } from "@/data/navigation";
+import { serviceInquiryForPath } from "@/data/serviceInquiries";
+const inquiry = serviceInquiryForPath(Astro.url.pathname);
 ---
 
 <section class="py-16 lg:py-20">
@@ -34,7 +36,7 @@ import { paths } from "@/data/navigation";
         </p>
 
         <div class="mt-8 flex justify-center">
-          <ButtonLink href={paths.quote}>Solicitar presupuesto</ButtonLink>
+          <ButtonLink href={inquiry?.href ?? paths.contact}>Solicitar presupuesto</ButtonLink>
         </div>
       </div>
     </div>

@@ -1,0 +1,29 @@
+---
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+import { company } from "@/data/company";
+import { paths } from "@/data/navigation";
+import { serviceInquiryForPath } from "@/data/serviceInquiries";
+
+interface Props {
+  sectionHref: string;
+  sectionLabel?: string;
+  centered?: boolean;
+}
+
+const { sectionHref, sectionLabel = "Ver soluciones", centered = false } = Astro.props;
+const inquiry = serviceInquiryForPath(Astro.url.pathname);
+const whatsapp = new URL(`https://wa.me/${company.phoneHref.slice(1)}`);
+if (inquiry) whatsapp.searchParams.set("text", `Hola, me gustaría consultar sobre ${inquiry.label.toLocaleLowerCase("es")}.`);
+---
+
+<div class="mt-7">
+  <div class:list={["flex flex-wrap gap-3", centered && "justify-center"]}>
+    <ButtonLink href={inquiry?.href ?? paths.contact}>Solicitar presupuesto</ButtonLink>
+    <ButtonLink href={whatsapp.href} variant="secondary">Escribir por WhatsApp</ButtonLink>
+  </div>
+  <div class:list={["mt-2 flex flex-wrap gap-x-5", centered && "justify-center"]}>
+    <a href={`tel:${company.phoneHref}`} class="inline-flex min-h-11 items-center font-semibold text-(--color-accent-500) underline-offset-4 hover:underline">Llamar</a>
+    <a href={sectionHref} class="inline-flex min-h-11 items-center font-semibold text-(--color-accent-500) underline-offset-4 hover:underline">{sectionLabel}</a>
+    {inquiry?.estimate && <a href={paths.quote} class="inline-flex min-h-11 items-center font-semibold text-(--color-accent-500) underline-offset-4 hover:underline">Calcular una estimación</a>}
+  </div>
+</div>

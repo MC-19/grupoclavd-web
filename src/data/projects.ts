@@ -115,7 +115,7 @@ export const featuredProjects: Project[] = [
       { src: "/images/projects/mila-vista-montaje-1600.webp", alt: "Vista general del stand de Mila durante el montaje", caption: "El espacio durante el montaje" },
       { src: "/images/projects/mila-stand-terminado-1200.webp", alt: "Stand de Mila con su gráfica y mostrador en uso", caption: "El stand en uso" },
     ],
-    services: [{ label: "Impresión digital", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [{ label: "Impresión digital de gran formato", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
   },
   {
     slug: "grafica-fachada-eitb",
@@ -149,7 +149,7 @@ export const featuredProjects: Project[] = [
       { src: "/images/projects/eitb-montaje-grafica-1600.webp", alt: "Montaje de gráfica de campaña en la fachada de EITB con plataforma elevadora", caption: "Colocación de la gráfica exterior" },
       { src: "/images/projects/eitb-campana-etb-on-1600.webp", alt: "Gráfica de etb on en la fachada de EITB", caption: "Otra creatividad de la misma campaña" },
     ],
-    services: [{ label: "Impresión digital", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [{ label: "Impresión digital de gran formato", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
   },
   {
     slug: "stand-bistrea-ifa",
@@ -190,7 +190,7 @@ export const featuredProjects: Project[] = [
       { src: "/images/projects/bistrea-pared-verde-1600.webp", alt: "Zona del stand con gráfica verde, mobiliario y materiales de montaje", caption: "Vista del espacio durante el montaje" },
     ],
     video: { src: "/images/projects/bistrea-stand-ifa.mp4", poster: "/images/projects/bistrea-video-portada.webp", caption: "Recorrido por las zonas de Bistrea y Gourmet Café en el espacio en uso." },
-    services: [{ label: "Impresión digital", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
+    services: [{ label: "Impresión digital de gran formato", href: paths.digitalPrinting }, { label: "Instalación y montaje", href: paths.installation }],
   },
 
   {
@@ -294,7 +294,7 @@ export const featuredProjects: Project[] = [
       { src: `${blog1}5.jpeg`, alt: "Gráfica de Labus Bar con logotipo y textos terminados", caption: "Detalle del resultado" },
     ],
     services: [
-      { label: "Rotulación", href: paths.signage },
+      { label: "Rotulación de fachadas", href: paths.illuminatedSigns },
       { label: "Instalación y montaje", href: paths.installation },
     ],
   },

@@ -1245,5 +1245,782 @@
         "height": 1200
       }
     ]
+  },
+  "/images/projects/grafica-expositiva-plaza/conjunto.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/conjunto-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/conjunto-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/conjunto-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/expositor-roomba-tienda/expositor.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/expositor-roomba-tienda/expositor-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/expositor-roomba-tienda/expositor-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/expositor-roomba-tienda/expositor-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/expositor-roomba-tienda/lateral.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/expositor-roomba-tienda/lateral-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/expositor-roomba-tienda/lateral-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/expositor-roomba-tienda/lateral-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/vinilo-arenado-cristales-elche/mampara.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/mampara-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/mampara-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/mampara-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-fachada-zona-atencion/interior.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/interior-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/interior-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/interior-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulo-fachada-mar/rotulo.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulo-fachada-mar/rotulo-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulo-fachada-mar/rotulo-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulo-fachada-mar/rotulo-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/grafica-escaparates-farmacia/escaparate-svr.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-svr-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-svr-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-svr-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/grafica-escaparates-farmacia/montaje-svr.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/montaje-svr-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/montaje-svr-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/montaje-svr-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/grafica-escaparates-farmacia/escaparate-nan.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-nan-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-nan-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/grafica-escaparates-farmacia/escaparate-nan-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-kelara/exposicion.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/exposicion-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/exposicion-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/exposicion-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/grafica-expositiva-plaza/identidad.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/identidad-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/identidad-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/identidad-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/grafica-expositiva-plaza/programa.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/programa-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/programa-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/programa-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/grafica-expositiva-plaza/instalacion.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/instalacion-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/instalacion-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/grafica-expositiva-plaza/instalacion-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulo-cashber-altura/rotulo.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulo-cashber-altura/rotulo-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/rotulo-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/rotulo-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/vinilo-privacidad-orenes/acceso.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/acceso-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/acceso-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/acceso-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-pccomponentes/rotulo-luminoso.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/rotulo-luminoso-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/rotulo-luminoso-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/rotulo-luminoso-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-trasteros-williams/fachada.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/fachada-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/fachada-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/fachada-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-fachada-zona-atencion/bastidor.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/bastidor-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/bastidor-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/bastidor-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-fachada-zona-atencion/montaje-fachada.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/montaje-fachada-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/montaje-fachada-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/montaje-fachada-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-fachada-zona-atencion/fachada.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/fachada-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/fachada-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-fachada-zona-atencion/fachada-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-kelara/sala.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/sala-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/sala-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/sala-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-kelara/escalera.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/escalera-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/escalera-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/escalera-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-kelara/montaje-mural.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-mural-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-mural-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-mural-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-kelara/montaje-franja.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-franja-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-franja-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-kelara/montaje-franja-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-pccomponentes/letras.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/letras-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/letras-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/letras-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-pccomponentes/postventa-taller.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/postventa-taller-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/postventa-taller-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/postventa-taller-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-pccomponentes/categorias.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/categorias-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/categorias-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/categorias-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-interior-pccomponentes/recogida.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/recogida-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/recogida-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/rotulacion-interior-pccomponentes/recogida-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/rotulacion-trasteros-williams/banderola-izquierda.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-izquierda-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-izquierda-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-izquierda-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulacion-trasteros-williams/banderola-derecha.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-derecha-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-derecha-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulacion-trasteros-williams/banderola-derecha-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulo-cashber-altura/frontal.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulo-cashber-altura/frontal-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/frontal-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/frontal-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulo-cashber-altura/intervencion.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulo-cashber-altura/intervencion-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/intervencion-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulo-cashber-altura/intervencion-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/rotulo-fachada-mar/montaje.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/rotulo-fachada-mar/montaje-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/rotulo-fachada-mar/montaje-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/rotulo-fachada-mar/montaje-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/vinilo-arenado-cristales-elche/acabado.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/acabado-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/acabado-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/acabado-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/vinilo-arenado-cristales-elche/instalacion.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/instalacion-320.webp",
+        "width": 320,
+        "height": 427
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/instalacion-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/images/projects/vinilo-arenado-cristales-elche/instalacion-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "/images/projects/vinilo-privacidad-orenes/privacidad.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/privacidad-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/privacidad-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/privacidad-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  },
+  "/images/projects/vinilo-privacidad-orenes/instalacion.jpeg": {
+    "width": 1600,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/instalacion-320.webp",
+        "width": 320,
+        "height": 240
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/instalacion-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/images/projects/vinilo-privacidad-orenes/instalacion-1280.webp",
+        "width": 1280,
+        "height": 960
+      }
+    ]
   }
 }

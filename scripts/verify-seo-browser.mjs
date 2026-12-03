@@ -1,7 +1,7 @@
 // Medición local sin tráfico a Analytics ni envíos al negocio. No equivale a CrUX.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -19,7 +19,9 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((done, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', done); });
 const base = `http://127.0.0.1:${server.address().port}`;
-const paths = ['/', '/servicios/rotulacion/vehiculos/', '/servicios/rotulacion/letras-corporeas/', '/servicios/rotulacion/rotulos-luminosos-fachadas/', '/servicios/rotulacion/vinilos/', '/servicios/impresion-digital/lonas-publicitarias/', '/servicios/impresion-digital/soportes-rigidos/', '/blog/rotulacion-vehiculos-empresa/', '/proyectos/espacio-tag-heuer/', '/proyectos/senaletica-aeropuerto-alicante/'];
+const printing = '/servicios/impresion-digital/';
+const recentProject = '/proyectos/rotulacion-interior-pccomponentes/';
+const paths = ['/', '/servicios/rotulacion/vehiculos/', '/servicios/rotulacion/letras-corporeas/', '/servicios/rotulacion/rotulos-luminosos-fachadas/', '/servicios/rotulacion/vinilos/', printing, '/servicios/impresion-digital/lonas-publicitarias/', '/servicios/impresion-digital/soportes-rigidos/', '/blog/rotulacion-vehiculos-empresa/', '/proyectos/espacio-tag-heuer/', '/proyectos/senaletica-aeropuerto-alicante/', recentProject];
 let browser;
 const results = [];
 try {
@@ -48,15 +50,26 @@ try {
       }));
       assert.ok(metrics.eagerImages.every(image => image.loaded), `${path}: imágenes prioritarias cargadas`);
       results.push({ path, viewportWidth: width, ...metrics });
-      if (path.includes('/servicios/')) {
+      if (path === printing) {
+        assert.match(await page.title(), /Impresión digital de gran formato para empresas/);
+        assert.equal(await page.locator('h1').textContent(), 'Impresión en gran formato para empresas');
+        for (const slug of ['stand-bistrea-ifa', 'grafica-fachada-eitb']) {
+          assert.equal(await page.locator(`main a[href="/proyectos/${slug}/"]`).count(), 1);
+        }
+      } else if (path.includes('/servicios/')) {
         await page.locator('details').last().locator('summary').click();
         assert.equal(await page.locator('details').last().getAttribute('open'), '', `${path}: FAQ abre`);
+      }
+      if (path === recentProject) {
+        assert.match(metrics.eagerImages[0].src, new RegExp(width === 390 ? '-640\\.webp$' : '-1280\\.webp$'));
+        const signage = '/servicios/rotulacion/senaletica/';
+        await page.locator(`main a[href="${signage}"]`).click();
+        assert.equal(await page.locator(`main a[href="${recentProject}"]`).count(), 1);
       }
       if (width === 390 && path.endsWith('/soportes-rigidos/')) await page.screenshot({ path: '/tmp/clavd-soportes-mobile.png', fullPage: true });
       if (width === 1440 && path.endsWith('/lonas-publicitarias/')) await page.screenshot({ path: '/tmp/clavd-lonas-desktop.png', fullPage: true });
       await context.close();
     }
   }
-  await writeFile('docs/seo/browser-audit-2026-10-13.json', JSON.stringify({ environment: 'Chromium local, sin throttling; recursos externos interceptados; sin consentimiento analítico; no es medición de campo ni Lighthouse', results }, null, 2) + '\n');
   console.log(JSON.stringify({ checkedViews: results.length, maxLocalLCPms: Math.max(...results.map(r => r.lcp)), maxLocalCLS: Math.max(...results.map(r => r.cls)) }, null, 2));
 } finally { await browser?.close(); server.close(); }
